@@ -198,7 +198,7 @@ const AdminOrdersPage = () => {
 
   return (    <div data-testid="admin-orders-page" className="admin-dashboard-shell min-h-screen pt-24 pb-12 font-body">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between mb-8 overflow-hidden rounded-2xl border border-border bg-white/85 backdrop-blur-sm shadow-luxury-sm space-y-4 md:space-y-0 p-6">
+        <div className="flex flex-col md:flex-row items-center justify-between mb-8 overflow-hidden rounded-lg border border-border bg-white/85 space-y-4 md:space-y-0 p-6">
           <div className="text-center md:text-left">
             <h1 className="text-3xl font-heading font-bold text-foreground">Order <span className="text-royal-maroon">Management</span></h1>
             <p className="text-muted-foreground">Monitor and manage all customer orders</p>
@@ -262,7 +262,7 @@ const AdminOrdersPage = () => {
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               autoComplete="off"
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-border rounded-xl text-sm text-foreground placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-royal-maroon/20"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-border rounded-lg text-sm text-foreground placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-royal-maroon/20"
             />
           </div>
           <div className="flex gap-2 flex-wrap justify-center sm:justify-start">
@@ -273,7 +273,7 @@ const AdminOrdersPage = () => {
                 size="sm"
                 onClick={() => { setFilter(s); setPage(1); }}
                 className={filter === s 
-                  ? "bg-royal-maroon text-white border-none shadow-md" 
+                  ? "bg-royal-maroon text-white border-none" 
                   : "border-border bg-slate-50 text-slate-500 hover:text-foreground hover:bg-slate-100 transition-all font-bold uppercase tracking-widest text-[10px]"}
                 data-testid={`filter-${s}-btn`}
               >
@@ -286,10 +286,10 @@ const AdminOrdersPage = () => {
         {/* Orders Table */}
         {loading ? (
           <div className="space-y-3">
-            {[...Array(5)].map((_, i) => <div key={i} className="h-16 bg-white/5 rounded-xl animate-pulse" />)}
+            {[...Array(5)].map((_, i) => <div key={i} className="h-16 bg-white/5 rounded-lg animate-pulse" />)}
           </div>
         ) : orders.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-2xl border border-border shadow-luxury-sm">
+          <div className="text-center py-20 bg-white rounded-lg border border-border">
             <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Package className="w-8 h-8 text-slate-300" />
             </div>
@@ -297,7 +297,7 @@ const AdminOrdersPage = () => {
             <p className="text-[10px] text-slate-400 mt-1">Adjust your filters or synchronization settings</p>
           </div>
       ) : (
-          <div className="bg-white border border-border rounded-2xl overflow-hidden shadow-luxury-sm">
+          <div className="bg-white border border-border rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full" data-testid="orders-table">
                 <thead className="bg-slate-50 border-b border-border">
@@ -329,13 +329,13 @@ const AdminOrdersPage = () => {
                         <td className="px-5 py-4 text-xs font-medium text-slate-600 font-bold uppercase tracking-widest">{order.items?.length || 0} items</td>
                         <td className="px-5 py-4 text-sm font-bold text-foreground">₹{(order.total || 0).toLocaleString()}</td>
                         <td className="px-5 py-4">
-                          <Badge variant="outline" className={`gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold ${statusCfg.color}`}>
+                          <Badge variant="outline" className={`gap-1.5 px-3 py-1 rounded-sm text-[10px] font-bold ${statusCfg.color}`}>
                             <StatusIcon className="w-3.5 h-3.5" />
                             {statusCfg.label}
                           </Badge>
                         </td>
                         <td className="px-5 py-4">
-                          <Badge variant="outline" className={`text-[10px] font-bold px-2 py-1 rounded-full border-none ${order.paymentStatus === 'paid' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-amber-500/10 text-amber-600'}`}>
+                          <Badge variant="outline" className={`text-[10px] font-bold px-2 py-1 rounded-sm border-none ${order.paymentStatus === 'paid' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-amber-500/10 text-amber-600'}`}>
                             {order.paymentStatus || 'pending'}
                           </Badge>
                         </td>
@@ -438,7 +438,7 @@ const AdminOrdersPage = () => {
                     onClick={() => handlePageChange(pageNum)}
                     className={`min-w-[32px] h-8 text-[11px] font-bold transition-all ${
                       pagination.page === pageNum 
-                        ? 'bg-royal-maroon text-white shadow-md scale-110' 
+                        ? 'bg-royal-maroon text-white scale-110' 
                         : 'text-slate-400 hover:text-royal-maroon hover:bg-slate-100'
                     }`}
                   >
@@ -470,10 +470,10 @@ const AdminOrdersPage = () => {
           }
         }}
       >
-        <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col p-0 bg-white border-none shadow-luxury rounded-2xl overflow-hidden">
+        <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col p-0 bg-white border-none rounded-lg overflow-hidden">
           {selectedOrder && (
             <>
-              <DialogHeader className="p-6 bg-slate-50 border-b border-border sticky top-0 z-10 rounded-t-2xl">
+              <DialogHeader className="p-6 bg-slate-50 border-b border-border sticky top-0 z-10 rounded-t-lg">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div className="space-y-1">
                     <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
@@ -483,7 +483,7 @@ const AdminOrdersPage = () => {
                       <Clock className="w-3 h-3" /> Archive Created: {new Date(selectedOrder.created_at || selectedOrder.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                     </DialogDescription>
                   </div>
-                  <Badge className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm ${STATUS_CONFIG[selectedOrder.status]?.color || ''}`}>
+                  <Badge className={`px-4 py-1.5 rounded-sm text-[10px] font-black uppercase tracking-widest ${STATUS_CONFIG[selectedOrder.status]?.color || ''}`}>
                     {STATUS_CONFIG[selectedOrder.status]?.label || selectedOrder.status}
                   </Badge>
                 </div>
@@ -492,9 +492,9 @@ const AdminOrdersPage = () => {
               <div className="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
                 {/* 1. Patron & Consignment Matrix */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  <Card className="border-border bg-slate-50 shadow-sm rounded-2xl">
+                  <Card className="border-border bg-slate-50 rounded-lg">
                     <CardHeader className="pb-3 flex-row items-center gap-3 space-y-0">
-                      <div className="p-2 bg-white rounded-lg shadow-sm">
+                      <div className="p-2 bg-white rounded-lg">
                         <Users className="w-4 h-4 text-royal-maroon" />
                       </div>
                       <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Patron Profile</CardTitle>
@@ -508,9 +508,9 @@ const AdminOrdersPage = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-border bg-slate-50 shadow-sm rounded-2xl">
+                  <Card className="border-border bg-slate-50 rounded-lg">
                     <CardHeader className="pb-3 flex-row items-center gap-3 space-y-0">
-                      <div className="p-2 bg-white rounded-lg shadow-sm">
+                      <div className="p-2 bg-white rounded-lg">
                         <Package className="w-4 h-4 text-royal-maroon" />
                       </div>
                       <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Consignment Address</CardTitle>
@@ -524,9 +524,9 @@ const AdminOrdersPage = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-border bg-slate-50 shadow-sm rounded-2xl">
+                  <Card className="border-border bg-slate-50 rounded-lg">
                     <CardHeader className="pb-3 flex-row items-center gap-3 space-y-0">
-                      <div className="p-2 bg-white rounded-lg shadow-sm">
+                      <div className="p-2 bg-white rounded-lg">
                         <Truck className="w-4 h-4 text-royal-maroon" />
                       </div>
                       <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Consignment Overview</CardTitle>
@@ -568,8 +568,8 @@ const AdminOrdersPage = () => {
 
                 {/* 2. Acquisition Manifest */}
                 <div className="space-y-4">
-                  <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal-maroon">Acquisition Manifest</h3>
-                  <div className="border border-border rounded-2xl overflow-hidden bg-white shadow-sm">
+                  <h3 className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-royal-maroon">Acquisition Manifest</h3>
+                  <div className="border border-border rounded-lg overflow-hidden bg-white">
                     <table className="w-full text-left border-collapse">
                       <thead className="bg-slate-50">
                         <tr>
@@ -583,7 +583,7 @@ const AdminOrdersPage = () => {
                           <tr key={idx} className="group hover:bg-slate-50/50 transition-colors">
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-4">
-                                <div className="h-14 w-14 rounded-xl overflow-hidden border border-border/50 shadow-sm bg-slate-50">
+                                <div className="h-14 w-14 rounded-lg overflow-hidden border border-border/50 bg-slate-50">
                                   {item.image ? (
                                     <img src={item.image} alt="" className="h-full w-full object-cover" />
                                   ) : (
@@ -626,14 +626,14 @@ const AdminOrdersPage = () => {
                 <div className="space-y-4 pt-4 border-t border-border">
                   <div className="flex items-center gap-2">
                      <AlertTriangle className="w-4 h-4 text-royal-maroon" />
-                     <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal-maroon">Administrative Oversight</h3>
+                     <h3 className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-royal-maroon">Administrative Oversight</h3>
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-2xl border border-border">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-lg border border-border">
                     <div className="space-y-3">
                       <Label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 ml-1">Status Override</Label>
                       <Select value={adminStatus} onValueChange={setAdminStatus}>
-                        <SelectTrigger className="bg-white border-border text-foreground font-medium rounded-xl h-11">
+                        <SelectTrigger className="bg-white border-border text-foreground font-medium rounded-lg h-11">
                           <SelectValue placeholder="Override status" />
                         </SelectTrigger>
                         <SelectContent className="bg-white border-border">
@@ -651,7 +651,7 @@ const AdminOrdersPage = () => {
                       <Label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 ml-1">Internal Ledger (Notes)</Label>
                       <Textarea 
                         placeholder="Establish administrative context for this archive..." 
-                        className="bg-white border-border text-foreground text-xs min-h-[100px] rounded-xl resize-none focus:ring-royal-maroon/20"
+                        className="bg-white border-border text-foreground text-xs min-h-[100px] rounded-lg resize-none focus:ring-royal-maroon/20"
                         value={adminNotes}
                         onChange={(e) => setAdminNotes(e.target.value)}
                       />
@@ -660,10 +660,10 @@ const AdminOrdersPage = () => {
                 </div>
               </div>
 
-              <DialogFooter className="p-4 bg-slate-50 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 rounded-b-2xl">
+              <DialogFooter className="p-4 bg-slate-50 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 rounded-b-lg">
                 <div className="flex items-center gap-3">
                   <Button 
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-widest text-[10px] h-10 gap-2 shadow-md px-6 rounded-xl"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-widest text-[10px] h-10 gap-2 px-6 rounded-lg"
                     onClick={async () => {
                       setUpdatingStatus(true);
                       try {
@@ -687,7 +687,7 @@ const AdminOrdersPage = () => {
                     <Save className="w-4 h-4" /> 
                     {updatingStatus ? 'Synchronizing...' : 'Commit Changes'}
                   </Button>
-                  <Button variant="outline" className="font-bold uppercase tracking-widest text-[10px] h-10 border-border rounded-xl" onClick={() => window.print()}>
+                  <Button variant="outline" className="font-bold uppercase tracking-widest text-[10px] h-10 border-border rounded-lg" onClick={() => window.print()}>
                     <Download className="w-4 h-4" /> Invoice
                   </Button>
                 </div>
@@ -725,7 +725,7 @@ const AdminOrdersPage = () => {
           }
         }}
       >
-        <DialogContent className="max-w-md p-6 bg-white border-none shadow-luxury rounded-2xl text-slate-900">
+        <DialogContent className="max-w-md p-6 bg-white border-none rounded-lg text-slate-900">
           {/* Dummy hidden inputs to intercept browser autofill and prevent it from polluting the search bar */}
           <input type="text" name="dummy-username" style={{ display: 'none' }} autoComplete="username" />
           <input type="password" name="dummy-password" style={{ display: 'none' }} autoComplete="current-password" />
@@ -742,7 +742,7 @@ const AdminOrdersPage = () => {
 
           {orderToDelete && (
             <div className="space-y-4 my-4">
-              <div className="p-3 bg-rose-50 border border-rose-100 rounded-xl">
+              <div className="p-3 bg-rose-50 border border-rose-100 rounded-lg">
                 <p className="text-xs font-semibold text-rose-800">
                   Deleting Order ID: <span className="font-mono font-bold">{orderToDelete.orderId}</span>
                 </p>
@@ -763,7 +763,7 @@ const AdminOrdersPage = () => {
                   value={deleteSecretInput}
                   onChange={(e) => setDeleteSecretInput(e.target.value)}
                   autoComplete="new-password"
-                  className="w-full px-3 py-2 bg-slate-50 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 text-slate-900 font-sans"
+                  className="w-full px-3 py-2 bg-slate-50 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 text-slate-900 font-sans"
                 />
               </div>
             </div>
@@ -784,7 +784,7 @@ const AdminOrdersPage = () => {
             <Button
               onClick={handleDeleteOrder}
               disabled={deletingOrder}
-              className="bg-rose-600 hover:bg-rose-700 text-white font-bold uppercase tracking-widest text-[10px] h-10 shadow-md px-6 rounded-xl"
+              className="bg-rose-600 hover:bg-rose-700 text-white font-bold uppercase tracking-widest text-[10px] h-10 px-6 rounded-lg"
               data-testid="confirm-delete-order-btn"
             >
               {deletingOrder ? 'Deleting...' : 'Permanently Delete'}
@@ -810,21 +810,21 @@ const StatCard = ({ title, value, format, icon: Icon, color, trend, delay, loadi
   };
 
   const schemeOptions = {
-    maroon: { bg: 'bg-royal-maroon/10', text: 'text-royal-maroon', iconColor: 'text-royal-maroon', glow: 'shadow-maroon-sm' },
-    emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-600', iconColor: 'text-emerald-500', glow: 'shadow-emerald-sm' },
-    gold: { bg: 'bg-amber-500/10', text: 'text-amber-600', iconColor: 'text-amber-500', glow: 'shadow-gold-sm' },
-    charcoal: { bg: 'bg-slate-100', text: 'text-slate-900', iconColor: 'text-slate-500', glow: 'shadow-sm' }
+    maroon: { bg: 'bg-royal-maroon/10', text: 'text-royal-maroon', iconColor: 'text-royal-maroon', glow: '' },
+    emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-600', iconColor: 'text-emerald-500', glow: '' },
+    gold: { bg: 'bg-amber-500/10', text: 'text-amber-600', iconColor: 'text-amber-500', glow: '' },
+    charcoal: { bg: 'bg-slate-100', text: 'text-slate-900', iconColor: 'text-slate-500', glow: '' }
   };
 
   const scheme = schemeOptions[color] || schemeOptions.charcoal;
 
   return (
-    <div className={`group relative overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-luxury-sm transition-all hover:shadow-luxury hover:-translate-y-1`}>
+    <div className={`group relative overflow-hidden rounded-lg border border-border bg-white p-6 transition-all hover:-translate-y-1`}>
       <div className={`absolute -right-4 -top-4 h-24 w-24 rounded-full ${scheme.bg} opacity-20 transition-transform group-hover:scale-150`} />
       
       <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${scheme.bg} shadow-sm transition-transform group-hover:rotate-6`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${scheme.bg} transition-transform group-hover:rotate-6`}>
             <Icon className={`h-6 w-6 ${scheme.iconColor}`} />
           </div>
           <div className="flex flex-col items-end gap-1">
@@ -834,7 +834,7 @@ const StatCard = ({ title, value, format, icon: Icon, color, trend, delay, loadi
                 </Badge>
             )}
             {trend && (
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 border border-emerald-500/20">
+                <span className="rounded-sm bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 border border-emerald-500/20">
                 {trend}
                 </span>
             )}

@@ -249,7 +249,7 @@ const ProductCard = ({
   return (
     <article
       className={cn(
-        'group h-full min-w-0 overflow-hidden rounded-2xl bg-ivory/95 ring-1 ring-accent/15 shadow-[0_10px_26px_rgba(31,31,31,0.08)] transition-transform duration-500 ease-luxury md:hover:-translate-y-1',
+        'group h-full min-w-0',
         className
       )}
       data-testid={`product-card-${productId}`}
@@ -257,12 +257,12 @@ const ProductCard = ({
       <div className="relative">
         <Link
           to={productPath}
-          className="block overflow-hidden rounded-t-2xl bg-muted/50"
+          className="block overflow-hidden rounded-sm bg-muted"
           aria-label={`View ${product?.name || 'product'}`}
         >
           <div className="relative aspect-[3/4] overflow-hidden">
             {!imageLoaded && (
-              <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-muted via-ivory to-muted/70" />
+              <div className="absolute inset-0 animate-pulse bg-muted" />
             )}
             <img
               src={imageSrc || ''}
@@ -270,7 +270,7 @@ const ProductCard = ({
               loading="lazy"
               decoding="async"
               className={cn(
-                'h-full w-full object-cover object-top transition duration-700 ease-luxury md:group-hover:scale-[1.035]',
+                'h-full w-full object-cover object-top transition duration-700 ease-luxury md:group-hover:scale-[1.02]',
                 imageLoaded ? 'opacity-100' : 'opacity-0'
               )}
               onLoad={() => setImageLoaded(true)}
@@ -282,8 +282,8 @@ const ProductCard = ({
               }}
             />
             {isOutOfStock && (
-              <div className="absolute inset-0 flex items-center justify-center bg-charcoal/38 backdrop-blur-[1px]">
-                <span className="rounded-full border border-ivory/50 bg-ivory/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-charcoal">
+              <div className="absolute inset-0 flex items-center justify-center bg-charcoal/40">
+                <span className="rounded-sm border border-ivory/50 bg-ivory/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-charcoal">
                   Sold Out
                 </span>
               </div>
@@ -296,7 +296,7 @@ const ProductCard = ({
             {badges.map((badge) => (
               <span
                 key={badge}
-                className="w-fit rounded-full border border-accent/25 bg-ivory/90 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-primary shadow-sm backdrop-blur-md sm:text-[9px]"
+                className="w-fit rounded-sm bg-ivory px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-primary sm:text-[9px]"
               >
                 {badge}
               </span>
@@ -307,8 +307,8 @@ const ProductCard = ({
         <button
           type="button"
           className={cn(
-            'absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full border border-ivory/70 bg-ivory/85 text-charcoal shadow-sm backdrop-blur-md transition-all duration-300 hover:border-accent/50 hover:bg-ivory sm:right-3 sm:top-3',
-            isWishlisted && 'border-primary/25 bg-primary text-primary-foreground'
+            'absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-ivory text-charcoal transition duration-300 hover:text-primary sm:right-3 sm:top-3',
+            isWishlisted && 'bg-primary text-primary-foreground hover:text-primary-foreground'
           )}
           onClick={handleWishlist}
           aria-label={wishlistLabel}
@@ -320,12 +320,12 @@ const ProductCard = ({
         </button>
       </div>
 
-      <div className="px-2.5 pb-2.5 pt-2.5 sm:px-3 sm:pb-3">
-        <p className="line-clamp-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-secondary/70 sm:text-[9px]">
+      <div className="pt-3">
+        <p className="line-clamp-1 text-[10px] font-medium uppercase tracking-[0.16em] text-gold-deep">
           {category || 'Heritage Edit'}
         </p>
         <Link to={productPath} className="mt-1 block">
-          <h3 className="line-clamp-2 min-h-[2.15rem] text-[13px] font-medium leading-snug text-charcoal transition-colors group-hover:text-primary sm:text-sm">
+          <h3 className="font-body line-clamp-2 min-h-[2.15rem] text-[13px] font-medium leading-snug text-charcoal transition-colors group-hover:text-primary sm:text-sm">
             {product?.name || 'Unnamed Product'}
           </h3>
         </Link>
@@ -339,7 +339,7 @@ const ProductCard = ({
           {hasDiscount && (
             <>
               <span className="text-[10px] leading-none text-muted-foreground line-through sm:text-[11px]">{formatPrice(price)}</span>
-              <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase leading-none tracking-[0.08em] text-secondary">
+              <span className="rounded-sm bg-accent/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase leading-none tracking-[0.08em] text-secondary">
                 {discountPercent}% Off
               </span>
             </>
@@ -356,8 +356,8 @@ const ProductCard = ({
           <button
             type="button"
             className={cn(
-              'mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-full border border-accent/25 bg-white/72 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-accent/45 hover:bg-accent/12 sm:h-9',
-              isOutOfStock && 'cursor-not-allowed border-charcoal/10 bg-charcoal/5 text-charcoal/45 hover:bg-charcoal/5'
+              'mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-accent/50 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:h-9',
+              isOutOfStock && 'cursor-not-allowed border-charcoal/10 bg-charcoal/5 text-charcoal/45 hover:border-charcoal/10 hover:bg-charcoal/5 hover:text-charcoal/45'
             )}
             onClick={handleQuickAction}
             disabled={isOutOfStock || addingToCart}
@@ -386,13 +386,13 @@ const ProductCard = ({
 export const ProductCardSkeleton = ({ className }) => (
   <div
     className={cn(
-      'overflow-hidden rounded-2xl bg-ivory/90 ring-1 ring-accent/15 shadow-[0_10px_26px_rgba(31,31,31,0.06)]',
+      'overflow-hidden',
       className
     )}
     data-testid="product-card-skeleton"
   >
-    <div className="aspect-[3/4] animate-pulse bg-gradient-to-br from-muted via-ivory to-muted/70" />
-    <div className="space-y-2 px-2.5 py-3 sm:px-3">
+    <div className="aspect-[3/4] animate-pulse bg-muted" />
+    <div className="space-y-2 py-3">
       <div className="h-2.5 w-16 rounded-full bg-muted" />
       <div className="h-3 w-full rounded-full bg-muted" />
       <div className="h-3 w-2/3 rounded-full bg-muted" />

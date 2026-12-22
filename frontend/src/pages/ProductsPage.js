@@ -224,7 +224,7 @@ const ProductsPage = () => {
         url="/products"
       />
       {/* Sticky Header Bar */}
-      <div className="border-b border-accent/10 bg-background/95 backdrop-blur-sm sticky top-0 z-30">
+      <div className="border-b border-accent/10 bg-background sticky top-0 z-30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
@@ -279,9 +279,9 @@ const ProductsPage = () => {
                         : [...currentFabrics, fabric];
                       handleFilterChange({ fabric: newFabrics.length > 0 ? newFabrics : undefined });
                     }}
-                    className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                    className={`whitespace-nowrap px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
                       isSelected 
-                        ? 'bg-primary text-primary-foreground shadow-md ring-2 ring-primary/20' 
+                        ? 'bg-primary text-primary-foreground ring-2 ring-primary/20' 
                         : 'bg-accent/5 text-primary hover:bg-accent/15 border border-accent/10'
                     }`}
                   >
@@ -309,7 +309,7 @@ const ProductsPage = () => {
                     handleRemoveChip(chip.key, chip.value);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-medium bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
               >
                 {chip.label}
                 <X className="h-3 w-3" />

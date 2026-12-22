@@ -155,10 +155,10 @@ const BlogPage = () => {
         description="Discover the stories of Shri Ramya heritage, traditional weaving crafts, and timeless silk sarees."
         url="/blog"
       />
-      <div className="px-6 md:px-12 lg:px-24 py-16 bg-gradient-to-b from-background to-accent/5">
+      <div className="px-6 md:px-12 lg:px-24 py-16 bg-background">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-heading font-medium tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary/80 to-secondary"
+            className="text-4xl md:text-5xl lg:text-6xl font-heading font-medium tracking-tight mb-6 text-primary"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -181,7 +181,7 @@ const BlogPage = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              <Button asChild className="rounded-full px-8 py-6 shadow-luxury-lg hover:shadow-luxury transition-all duration-300">
+              <Button asChild className="rounded-md px-8 py-6 transition-all duration-300">
                 <Link to="/admin/blog/new" className="flex items-center gap-2">
                   <Plus className="w-5 h-5" />
                   Create New Story
@@ -197,11 +197,11 @@ const BlogPage = () => {
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-[450px] bg-muted/50 animate-pulse rounded-xl" />
+                  <div key={i} className="h-[450px] bg-muted/50 animate-pulse rounded-lg" />
                 ))}
               </div>
             ) : allPosts.length === 0 ? (
-              <div className="text-center py-24 bg-card rounded-2xl border border-border/50 shadow-sm">
+              <div className="text-center py-24 bg-card rounded-lg border border-border/50">
                 <p className="text-xl text-muted-foreground font-medium mb-4">No stories found</p>
                 <Button onClick={() => { setSearchParams({}); setSearchTerm(''); }} variant="outline">
                   Clear Filters
@@ -218,7 +218,7 @@ const BlogPage = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.5, delay: index * 0.1 }}
-                        className="group bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden flex flex-col h-full"
+                        className="group bg-card rounded-lg border border-border transition-all duration-500 overflow-hidden flex flex-col h-full"
                       >
                         <Link to={`/blog/${post.slug}`} className="block flex-1">
                           <div className="aspect-[4/3] overflow-hidden relative">
@@ -235,7 +235,7 @@ const BlogPage = () => {
                             )}
                             <div className="absolute top-4 left-4 flex gap-2">
                               {post.categories?.slice(0, 2).map((cat, i) => (
-                                <span key={i} className="bg-background/90 backdrop-blur text-foreground text-xs font-medium px-3 py-1 rounded-full shadow-sm">
+                                <span key={i} className="bg-background/90 text-foreground text-xs font-medium px-3 py-1 rounded-sm">
                                   {cat}
                                 </span>
                               ))}
@@ -325,7 +325,7 @@ const BlogPage = () => {
 
           {/* Sidebar */}
           <aside className="w-full lg:w-80 space-y-8 lg:sticky lg:top-32 self-start">
-            <div className="bg-card rounded-2xl border border-border shadow-sm p-6">
+            <div className="bg-card rounded-lg border border-border p-6">
               <h3 className="text-xl font-heading font-medium mb-4 flex items-center gap-2">
                 <Search className="h-5 w-5 text-primary" /> Search
               </h3>
@@ -335,7 +335,7 @@ const BlogPage = () => {
                   placeholder="Find stories..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
+                  className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
                 />
                 <Button type="submit" size="sm" className="absolute right-1 top-1 py-2 h-auto rounded-lg">
                   Go
@@ -343,7 +343,7 @@ const BlogPage = () => {
               </form>
             </div>
 
-            <div className="bg-card rounded-2xl border border-border shadow-sm p-6">
+            <div className="bg-card rounded-lg border border-border p-6">
               <h3 className="text-xl font-heading font-medium mb-5 flex items-center gap-2">
                 <Tag className="h-5 w-5 text-secondary" /> Collections
               </h3>

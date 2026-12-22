@@ -5,18 +5,18 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-luxury hover:-translate-y-0.5 hover:bg-primary/95 hover:shadow-luxury-lg",
+          "bg-primary text-primary-foreground hover:bg-primary/95",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:-translate-y-0.5 hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-accent/40 bg-transparent text-foreground shadow-sm hover:-translate-y-0.5 hover:bg-accent/10 hover:text-foreground hover:shadow-gold-glow",
+          "border border-accent/40 bg-transparent text-foreground hover:bg-accent/10 hover:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:-translate-y-0.5 hover:bg-secondary/90",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/90",
         ghost: "hover:bg-accent/15 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

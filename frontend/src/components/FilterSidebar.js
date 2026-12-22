@@ -30,7 +30,7 @@ const CheckboxGroup = ({ title, options, selected, onChange, showCounts = true, 
         <span className="text-sm font-semibold uppercase tracking-wider text-primary">
           {title}
           {selected.length > 0 && (
-            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-sm">
               {selected.length}
             </span>
           )}
@@ -165,7 +165,7 @@ const ColorSelector = ({ colors, selected, onChange, counts = {}, colorHexes = {
         <span className="text-sm font-semibold uppercase tracking-wider text-primary">
           Colors
           {selected.length > 0 && (
-            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-sm">
               {selected.length}
             </span>
           )}
@@ -297,7 +297,7 @@ const DiscountFilter = ({ selected, onChange, counts = {} }) => {
         <span className="text-sm font-semibold uppercase tracking-wider text-primary">
           Discount
           {selected && (
-            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-sm">
               {selected}%+
             </span>
           )}
@@ -353,7 +353,7 @@ const RatingFilter = ({ selected, onChange, counts = {} }) => {
         <span className="text-sm font-semibold uppercase tracking-wider text-primary">
           Customer Rating
           {selected && (
-            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-accent bg-accent/10 px-2 py-0.5 rounded-sm">
               {selected}★+
             </span>
           )}
@@ -450,7 +450,7 @@ export const FilterChips = ({ filters, onRemove, onClearAll }) => {
       {chips.map(chip => (
         <span
           key={chip.key}
-          className="inline-flex items-center gap-1 px-3 py-1 bg-accent/10 text-primary text-sm rounded-full"
+          className="inline-flex items-center gap-1 px-3 py-1 bg-accent/10 text-primary text-sm rounded-md"
         >
           {chip.label}
           <button
@@ -541,7 +541,7 @@ const FilterSidebar = ({
   };
 
   return (
-    <div className={`bg-background/80 backdrop-blur-sm rounded-2xl border border-accent/10 p-5 ${className}`}>
+    <div className={`bg-card rounded-lg border border-accent/10 p-5 ${className}`}>
       <div className="flex items-center justify-between mb-4 pb-4 border-b border-accent/10">
         <h3 className="text-lg font-semibold text-primary flex items-center gap-2">
           <Filter className="h-5 w-5" />

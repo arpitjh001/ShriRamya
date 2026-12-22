@@ -45,11 +45,7 @@ const LuxuryCollectionPage = () => {
   return (
     <div data-testid="luxury-collection-page">
       {/* Hero */}
-      <section className="relative h-[70vh] flex items-center overflow-hidden bg-gradient-to-br from-primary/5 to-secondary/5">
-        <div className="absolute inset-0 z-0 opacity-10">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM4MDAwMjAiIGZpbGwtb3BhY2l0eT0iMC40Ij48cGF0aCBkPSJNMzYgMzRjMC0yIDEtMyAzLTNoMmMxIDAgMyAxIDMgM3YyYzAgMS0xIDMtMyAzaC0yYy0yIDAtMy0yLTMtM3YtMnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20"></div>
-        </div>
-
+      <section className="relative h-[70vh] flex items-center overflow-hidden bg-muted/60">
         <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -137,7 +133,7 @@ const LuxuryCollectionPage = () => {
             The Art of Luxury Craftsmanship
           </h2>
           <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
-            <p className="font-accent italic text-xl text-primary text-center mb-6">
+            <p className="font-heading italic text-xl text-primary text-center mb-6">
               "True luxury lies not in the price tag, but in the hours of dedicated craftsmanship, the purity of materials, and the preservation of ancient techniques."
             </p>
             <p>

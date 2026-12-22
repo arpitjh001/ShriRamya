@@ -860,7 +860,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
       </div>
 
       {/* Header */}
-      <div className="mb-8 p-6 bg-white shadow-luxury-sm border-border">
+      <div className="mb-8 p-6 bg-white border-border">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-left">
             <h1 className="text-3xl font-bold text-foreground mb-2">Product Dashboard</h1>
@@ -870,14 +870,14 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
             <TabsList className="bg-slate-100 p-1 border border-slate-200 w-full sm:w-auto">
               <TabsTrigger
                 value="products"
-                className="flex-1 gap-2 text-xs font-semibold text-slate-700 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-blue-600/25"
+                className="flex-1 gap-2 text-xs font-semibold text-slate-700 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
               >
                 <Package className="w-4 h-4" />
                 Products
               </TabsTrigger>
               <TabsTrigger
                 value="categories"
-                className="flex-1 gap-2 text-xs font-semibold text-slate-700 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-blue-600/25"
+                className="flex-1 gap-2 text-xs font-semibold text-slate-700 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
               >
                 <FolderPlus className="w-4 h-4" />
                 Categories
@@ -889,7 +889,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
 
       {/* Products Tab */}
       {activeTab === 'products' && (
-        <Card className="bg-white shadow-luxury-sm border-border">
+        <Card className="bg-white border-border">
           <CardHeader className="border-b border-white/10 p-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div>
@@ -1017,7 +1017,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                               <img
                                 src={product.images[0]}
                                 alt={product.name}
-                                className="w-10 h-10 object-cover rounded-lg border border-white/10 shadow-sm"
+                                className="w-10 h-10 object-cover rounded-lg border border-white/10"
                               />
                             ) : (
                               <div className="w-10 h-10 bg-slate-50 rounded-lg flex items-center justify-center border border-border">
@@ -1036,7 +1036,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                           {product.salePrice ? `₹${product.salePrice.toLocaleString()}` : '-'}
                         </TableCell>
                         <TableCell>
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded-sm text-[10px] font-bold ${
                             product.stock <= 5 ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'
                           }`}>
                             {product.stock} in stock
@@ -1047,7 +1047,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                             {(product.categoryLabels || getProductCategoryLabels(product)).map((categoryName) => (
                               <span
                                 key={`${product.id}-${categoryName}`}
-                                className="px-2 py-0.5 bg-slate-50 text-slate-600 rounded-full text-[10px] font-medium border border-border"
+                                className="px-2 py-0.5 bg-slate-50 text-slate-600 rounded-sm text-[10px] font-medium border border-border"
                               >
                                 {categoryName}
                               </span>
@@ -1202,7 +1202,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
 
       {/* Categories Tab */}
       {activeTab === 'categories' && (
-        <Card className="bg-white shadow-luxury-sm border-border">
+        <Card className="bg-white border-border">
           <CardHeader className="border-b border-white/10 p-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="text-center md:text-left">
@@ -1256,7 +1256,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                               <img
                                 src={category.image}
                                 alt={category.name}
-                                className="w-12 h-12 object-cover rounded-lg border border-white/10 shadow-sm"
+                                className="w-12 h-12 object-cover rounded-lg border border-white/10"
                               />
                             ) : (
                               <div className="w-12 h-12 bg-slate-50 rounded-lg flex items-center justify-center border border-border">
@@ -1322,7 +1322,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
 
       {/* Product Modal */}
       <Dialog open={showProductModal} onOpenChange={setShowProductModal}>
-        <DialogContent className="max-w-4xl bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury max-h-[95vh] flex flex-col">
+        <DialogContent className="max-w-4xl bg-white border-border text-foreground rounded-lg overflow-hidden max-h-[95vh] flex flex-col">
           <DialogHeader className="border-b border-white/10 pb-3">
             <DialogTitle className="text-2xl font-heading font-bold text-foreground tracking-tight">
               {editingProduct ? 'Update' : 'Establish'} <span className="text-royal-maroon">Heritage</span> Chronicle
@@ -1439,7 +1439,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
               </div>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
               <div className="flex items-center justify-between">
                 <Label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 ml-1">Archive Imagery</Label>
                 <div className="flex items-center gap-2">
@@ -1479,7 +1479,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
-                      className="relative aspect-[3/4] rounded-xl border border-white/10 overflow-hidden group shadow-sm bg-black/20"
+                      className="relative aspect-[3/4] rounded-lg border border-white/10 overflow-hidden group bg-black/20"
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
@@ -1501,7 +1501,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                 </AnimatePresence>
                 
                 {(productForm.images?.length === 0 || !productForm.images) && !uploadingImage && (
-                  <div className="col-span-full py-8 flex flex-col items-center justify-center border border-dashed border-white/10 rounded-2xl text-slate-500">
+                  <div className="col-span-full py-8 flex flex-col items-center justify-center border border-dashed border-white/10 rounded-lg text-slate-500">
                     <ImageIcon className="w-8 h-8 mb-2 opacity-20" />
                     <p className="text-[10px] font-bold uppercase tracking-widest">No imagery archived</p>
                   </div>
@@ -1509,7 +1509,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
               </div>
             </div>
 
-            <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="space-y-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
               <div className="space-y-1">
                 <Label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 ml-1">Material Guide</Label>
                 <p className="text-[10px] text-slate-500 ml-1">These values override the default fabric guide on the product details page.</p>
@@ -1591,11 +1591,11 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                   New Category
                 </Button>
               </div>
-              <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-4 rounded-2xl border border-white/5 bg-black/20 custom-scrollbar">
+              <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-4 rounded-lg border border-white/5 bg-black/20 custom-scrollbar">
                 {categories.map((category) => (
                   <div
                     key={category.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/5 transition-all group border border-transparent hover:border-white/5"
+                    className="flex items-center justify-between p-2.5 rounded-lg hover:bg-white/5 transition-all group border border-transparent hover:border-white/5"
                   >
                     <label className="flex items-center gap-3 cursor-pointer flex-1">
                       <input
@@ -1651,13 +1651,13 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
                   <Label className="text-sm font-heading font-bold uppercase tracking-widest text-foreground">Vault Inventory</Label>
                 </div>
                 {productForm.variants?.length > 0 && (
-                  <Badge className="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-3 py-1 rounded-full text-[10px] font-bold">
+                  <Badge className="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-3 py-1 rounded-sm text-[10px] font-bold">
                     {productForm.variants.length} Variants | {getTotalStock()} Units
                   </Badge>
                 )}
               </div>
 
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+              <div className="p-5 rounded-lg bg-white/5 border border-white/5 space-y-3">
                 <div className="flex items-center gap-2">
                   <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Depletion Alert threshold</Label>
                   <div className="group relative">
@@ -1698,7 +1698,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
             <Button variant="outline" onClick={() => setShowProductModal(false)} className="h-10 px-6 font-bold uppercase tracking-widest text-[10px] border-border">
               Dismiss
             </Button>
-            <Button onClick={handleSaveProduct} className="h-10 px-8 bg-royal-maroon hover:bg-royal-maroon/90 text-white font-bold uppercase tracking-widest text-[10px] shadow-md shadow-maroon/20">
+            <Button onClick={handleSaveProduct} className="h-10 px-8 bg-royal-maroon hover:bg-royal-maroon/90 text-white font-bold uppercase tracking-widest text-[10px]">
               {editingProduct ? 'Synchronize Record' : 'Establish Artifact'}
             </Button>
           </DialogFooter>
@@ -1707,7 +1707,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
 
       {/* Category Modal */}
       <Dialog open={showCategoryModal} onOpenChange={setShowCategoryModal}>
-        <DialogContent className="max-w-xl max-h-[85vh] flex flex-col p-0 bg-white border-none shadow-luxury rounded-2xl overflow-hidden">
+        <DialogContent className="max-w-xl max-h-[85vh] flex flex-col p-0 bg-white border-none rounded-lg overflow-hidden">
           <DialogHeader className="p-6 bg-slate-50 border-b border-border">
             <DialogTitle className="text-xl font-bold text-foreground">
               {editingCategory ? 'Edit Realm' : 'Establish New'} <span className="text-royal-maroon">Segment</span>
@@ -1753,14 +1753,14 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
               <Label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Identity Imagery</Label>
               <div className="flex items-center gap-4">
                 <label className="flex-1">
-                  <div className="flex items-center justify-center gap-2 w-full h-11 bg-slate-50 border border-dashed border-border rounded-xl hover:bg-slate-100 transition-all cursor-pointer">
+                  <div className="flex items-center justify-center gap-2 w-full h-11 bg-slate-50 border border-dashed border-border rounded-lg hover:bg-slate-100 transition-all cursor-pointer">
                     <ImageIcon className="w-4 h-4 text-royal-maroon" />
                     <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Set Archive Image</span>
                   </div>
                   <input type="file" accept="image/*" onChange={handleCategoryImageUpload} disabled={uploadingImage} className="hidden" />
                 </label>
                 {categoryForm.image && (
-                  <div className="relative h-16 w-16 rounded-xl border border-border overflow-hidden group shadow-sm">
+                  <div className="relative h-16 w-16 rounded-lg border border-border overflow-hidden group">
                     <img src={categoryForm.image} alt="" className="w-full h-full object-cover" />
                     <button 
                       onClick={() => setCategoryForm({...categoryForm, image: ''})}
@@ -1778,7 +1778,7 @@ const AdminProductsPage = ({ initialTab = 'products' }) => {
             <Button variant="outline" onClick={() => setShowCategoryModal(false)} className="h-10 px-6 font-bold uppercase tracking-widest text-[10px] border-border">
               Dismiss
             </Button>
-            <Button onClick={handleSaveCategory} className="h-10 px-8 bg-royal-maroon hover:bg-royal-maroon/90 text-white font-bold uppercase tracking-widest text-[10px] shadow-md shadow-maroon/20">
+            <Button onClick={handleSaveCategory} className="h-10 px-8 bg-royal-maroon hover:bg-royal-maroon/90 text-white font-bold uppercase tracking-widest text-[10px]">
               <Save className="w-4 h-4 mr-2" />
               {editingCategory ? 'Certify Update' : 'Seal Segment'}
             </Button>
@@ -1838,7 +1838,7 @@ const StatCard = (props) => {
       onClick={onClick}
       aria-label={ariaLabel || title}
       aria-pressed={isInteractive ? active : undefined}
-      className={`group relative w-full overflow-hidden rounded-2xl border bg-white p-6 text-left shadow-luxury-sm transition-all hover:shadow-luxury hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-maroon/30 ${
+      className={`group relative w-full overflow-hidden rounded-lg border bg-white p-6 text-left transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-maroon/30 ${
         active ? 'border-royal-maroon/50 ring-2 ring-royal-maroon/15' : 'border-border'
       } ${isInteractive ? 'cursor-pointer' : ''}`}
     >
@@ -1846,11 +1846,11 @@ const StatCard = (props) => {
       
       <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${scheme.bg} shadow-sm transition-transform group-hover:rotate-6`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${scheme.bg} transition-transform group-hover:rotate-6`}>
             <Icon className={`h-6 w-6 ${scheme.iconColor}`} />
           </div>
           {trend && (
-            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-400">
+            <span className="rounded-sm bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-400">
               {trend}
             </span>
           )}

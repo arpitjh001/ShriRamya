@@ -54,10 +54,10 @@ const RecentlyViewed = () => {
   if (loading || products.length === 0) return null;
 
   return (
-    <section data-testid="recently-viewed-section" className="py-10">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section data-testid="recently-viewed-section" className="border-t border-accent/40 px-6 pt-16 md:px-12 lg:px-20">
+      <div className="mx-auto max-w-[1360px]">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-heading font-medium tracking-tight">Recently Viewed</h2>
+          <h2 className="text-3xl text-primary">Recently Viewed</h2>
           <div className="flex gap-2">
             <button
               data-testid="rv-scroll-left"

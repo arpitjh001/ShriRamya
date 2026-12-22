@@ -32,7 +32,7 @@ const MegaMenu = ({ isOpen, categories = [], onClose }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-[112px] bg-charcoal/20 backdrop-blur-sm z-40"
+            className="fixed inset-0 top-[112px] bg-charcoal/20 z-40"
             onClick={onClose}
           />
           
@@ -42,7 +42,7 @@ const MegaMenu = ({ isOpen, categories = [], onClose }) => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -20, opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed left-0 right-0 top-[112px] bg-white shadow-luxury z-50 border-b border-charcoal/5"
+            className="fixed left-0 right-0 top-[112px] bg-white z-50 border-b border-charcoal/5"
             onMouseLeave={onClose}
           >
             <div className="max-w-7xl mx-auto px-12 py-16 grid grid-cols-4 gap-12">
@@ -54,7 +54,7 @@ const MegaMenu = ({ isOpen, categories = [], onClose }) => {
                   transition={{ delay: idx * 0.1 }}
                   className="space-y-8 group"
                 >
-                  <Link to={`/category/${cat.slug}`} onClick={onClose} className="block overflow-hidden rounded-2xl aspect-[4/5] relative">
+                  <Link to={`/category/${cat.slug}`} onClick={onClose} className="block overflow-hidden rounded-lg aspect-[4/5] relative">
                     <img 
                       src={cat.image || `https://images.unsplash.com/photo-1583394838336-acd977730f8a?q=80&w=400&auto=format&fit=crop`} 
                       alt={cat.name}

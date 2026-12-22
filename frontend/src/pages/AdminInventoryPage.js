@@ -205,7 +205,7 @@ const AdminInventoryPage = () => {
   return (
     <div className="admin-dashboard-shell min-h-screen pt-24 pb-12 font-body">
       {/* Premium Header */}
-      <div className="mb-8 overflow-hidden rounded-2xl border border-white/10 bg-white shadow-luxury-sm border-border">
+      <div className="mb-8 overflow-hidden rounded-lg border border-white/10 bg-white border-border">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
             <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground">
@@ -218,7 +218,7 @@ const AdminInventoryPage = () => {
           <Button
             onClick={() => loadInventory(pagination.page, pagination.limit)}
             variant="outline"
-            className="border-border bg-white shadow-luxury-sm text-foreground"
+            className="border-border bg-white text-foreground"
           >
             <RefreshCw className={`mr-2 h-4 w-4 text-royal-maroon ${loading ? 'animate-spin' : ''}`} />
             Sync Stock
@@ -236,7 +236,7 @@ const AdminInventoryPage = () => {
         </div>
 
         {serverStats?.stockAlerts?.length > 0 && (
-          <Card className="border-royal-maroon/40 bg-royal-maroon shadow-luxury-sm">
+          <Card className="border-royal-maroon/40 bg-royal-maroon">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-white">
                 <AlertTriangle className="w-5 h-5 text-amber-300" />
@@ -249,7 +249,7 @@ const AdminInventoryPage = () => {
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {serverStats.stockAlerts.slice(0, 6).map((item) => (
-                  <div key={item.variantId || item.id} className="p-3 rounded-xl border border-rose-200/20 bg-rose-950/20 shadow-sm backdrop-blur-sm">
+                  <div key={item.variantId || item.id} className="p-3 rounded-lg border border-rose-200/20 bg-rose-950/20">
                     <p className="font-semibold text-white">{item.productName}</p>
                     <p className="text-xs text-rose-100/85">{item.color || 'Default'} / {item.size || 'Default'}</p>
                     <p className="text-xs text-rose-200/70 mt-1 uppercase tracking-tighter">SKU: {item.sku || 'N/A'}</p>
@@ -261,7 +261,7 @@ const AdminInventoryPage = () => {
           </Card>
         )}
 
-        <Card className="border-white/10 bg-white shadow-luxury-sm border-border">
+        <Card className="border-white/10 bg-white border-border">
           <CardHeader className="border-b border-white/10 p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
@@ -287,7 +287,7 @@ const AdminInventoryPage = () => {
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-royal-maroon" />
               </div>
             ) : (
-              <div className="rounded-xl border border-border overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent shadow-sm">
+              <div className="rounded-lg border border-border overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
                 <Table className="min-w-[1000px] lg:min-w-full">
                   <TableHeader className="bg-slate-50">
                     <TableRow className="border-border hover:bg-transparent">
@@ -329,7 +329,7 @@ const AdminInventoryPage = () => {
                               item.categories.map((cat) => (
                                 <span
                                   key={`${item.id}-${cat.id || cat._id}`}
-                                  className="px-1.5 py-0.5 bg-slate-50 text-slate-600 rounded-full text-[9px] font-bold border border-border whitespace-nowrap"
+                                  className="px-1.5 py-0.5 bg-slate-50 text-slate-600 rounded-sm text-[9px] font-bold border border-border whitespace-nowrap"
                                 >
                                   {cat.name}
                                 </span>
@@ -456,7 +456,7 @@ const AdminInventoryPage = () => {
                         onClick={() => handlePageChange(pageNum)}
                         className={`min-w-[32px] h-8 text-[11px] font-bold transition-all ${
                           pagination.page === pageNum 
-                            ? 'bg-royal-maroon text-white shadow-md scale-110' 
+                            ? 'bg-royal-maroon text-white scale-110' 
                             : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
                         }`}
                       >
@@ -481,7 +481,7 @@ const AdminInventoryPage = () => {
       </div>
 
       <Dialog open={adjustmentModal} onOpenChange={setAdjustmentModal}>
-        <DialogContent className="max-w-md bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury scrollbar-hide">
+        <DialogContent className="max-w-md bg-white border-border text-foreground rounded-lg overflow-hidden scrollbar-hide">
           <DialogHeader className="border-b border-border pb-6">
             <DialogTitle className="text-2xl font-heading font-bold text-foreground">Stock <span className="text-royal-maroon">Adjustment</span></DialogTitle>
             <CardDescription className="text-muted-foreground italic">Modify inventory levels with precision.</CardDescription>
@@ -489,7 +489,7 @@ const AdminInventoryPage = () => {
           <div className="space-y-6 pt-6">
             {selectedItem && (
               <>
-                <div className="p-5 rounded-2xl bg-slate-50 border border-border shadow-sm space-y-2">
+                <div className="p-5 rounded-lg bg-slate-50 border border-border space-y-2">
                   <p className="text-sm font-bold text-foreground uppercase tracking-wide">{selectedItem.productName}</p>
                   <div className="flex items-center gap-3">
                     <span className="text-xs text-muted-foreground font-medium uppercase tracking-widest">{selectedItem.color || 'Default'} / {selectedItem.size || 'Default'}</span>
@@ -527,7 +527,7 @@ const AdminInventoryPage = () => {
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-royal-maroon/5 border border-royal-maroon/10 shadow-sm flex items-center justify-between">
+                <div className="p-5 rounded-lg bg-royal-maroon/5 border border-royal-maroon/10 flex items-center justify-between">
                   <div className="space-y-0.5">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-royal-maroon/70">Projected Inventory</p>
                     <p className="text-xs text-muted-foreground font-medium italic">Post-operation calculation</p>
@@ -551,7 +551,7 @@ const AdminInventoryPage = () => {
             </Button>
             <Button 
                 onClick={handleStockAdjustment}
-                className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 shadow-luxury font-bold uppercase tracking-widest text-[10px] rounded-xl border-none h-11"
+                className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 font-bold uppercase tracking-widest text-[10px] rounded-lg border-none h-11"
             >
               <Save className="w-4 h-4 mr-2" />
               Certify Stock
@@ -561,7 +561,7 @@ const AdminInventoryPage = () => {
       </Dialog>
 
       <Dialog open={offlineSaleModal} onOpenChange={setOfflineSaleModal}>
-        <DialogContent className="max-w-4xl bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury">
+        <DialogContent className="max-w-4xl bg-white border-border text-foreground rounded-lg overflow-hidden">
           <DialogHeader className="border-b border-border pb-6">
             <DialogTitle className="text-2xl font-heading font-bold text-foreground">
               Record <span className="text-royal-maroon">Offline</span> Acquisition
@@ -570,7 +570,7 @@ const AdminInventoryPage = () => {
           <div className="space-y-6 py-8">
             {selectedItem && (
               <>
-                <div className="p-5 rounded-2xl bg-slate-50 border border-border shadow-sm space-y-2">
+                <div className="p-5 rounded-lg bg-slate-50 border border-border space-y-2">
                   <p className="text-sm font-bold text-foreground uppercase tracking-wide">{selectedItem.productName}</p>
                   <div className="flex items-center gap-3">
                     <span className="text-xs text-muted-foreground font-medium uppercase tracking-widest">{selectedItem.color || 'Default'} / {selectedItem.size || 'Default'}</span>
@@ -646,7 +646,7 @@ const AdminInventoryPage = () => {
                   />
                 </div>
 
-                <div className="p-5 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 shadow-sm flex items-center justify-between">
+                <div className="p-5 rounded-lg bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-between">
                   <div className="space-y-0.5">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700/70">Remaining Reserves</p>
                     <p className="text-xs text-muted-foreground font-medium italic">Estimated vault status</p>
@@ -669,7 +669,7 @@ const AdminInventoryPage = () => {
             <Button 
                 onClick={handleOfflineSale} 
                 disabled={!selectedItem || selectedItem.stock <= 0}
-                className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 shadow-luxury font-bold uppercase tracking-widest text-[10px] rounded-xl border-none h-11"
+                className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 font-bold uppercase tracking-widest text-[10px] rounded-lg border-none h-11"
             >
               <ShoppingBag className="w-4 h-4 mr-2" />
               Confirm Transaction
@@ -697,25 +697,25 @@ const StatCard = ({ title, value, format, icon: Icon, color, trend, delay, loadi
   };
 
   const schemeOptions = {
-    maroon: { bg: 'bg-royal-maroon/5', text: 'text-royal-maroon', iconColor: 'text-royal-maroon', glow: 'shadow-luxury' },
-    emerald: { bg: 'bg-emerald-500/5', text: 'text-emerald-600', iconColor: 'text-emerald-500', glow: 'shadow-emerald-500/10' },
-    gold: { bg: 'bg-amber-500/5', text: 'text-amber-600', iconColor: 'text-amber-500', glow: 'shadow-gold-glow' },
-    charcoal: { bg: 'bg-slate-100', text: 'text-foreground', iconColor: 'text-muted-foreground', glow: 'shadow-glass' }
+    maroon: { bg: 'bg-royal-maroon/5', text: 'text-royal-maroon', iconColor: 'text-royal-maroon', glow: '' },
+    emerald: { bg: 'bg-emerald-500/5', text: 'text-emerald-600', iconColor: 'text-emerald-500', glow: '' },
+    gold: { bg: 'bg-amber-500/5', text: 'text-amber-600', iconColor: 'text-amber-500', glow: '' },
+    charcoal: { bg: 'bg-slate-100', text: 'text-foreground', iconColor: 'text-muted-foreground', glow: '' }
   };
 
   const scheme = schemeOptions[color] || schemeOptions.charcoal;
 
   return (
-    <div className={`animate-scale-in ${delay} group relative overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-luxury-sm transition-all hover:scale-[1.02] hover:shadow-luxury`}>
+    <div className={`animate-scale-in ${delay} group relative overflow-hidden rounded-lg border border-border bg-white p-6 transition-all hover:scale-[1.02]`}>
       <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-accent/5 transition-transform group-hover:scale-150" />
       
       <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10`}>
             <Icon className={`h-6 w-6 ${scheme.iconColor}`} />
           </div>
           {indicator && (
-            <span className={`rounded-full px-3 py-1 text-[10px] font-bold ${
+            <span className={`rounded-sm px-3 py-1 text-[10px] font-bold ${
               indicator === 'red' ? 'bg-rose-500/10 text-rose-600' : 'bg-amber-500/10 text-amber-600'
             }`}>
               {indicator === 'red' ? 'Alert' : 'Warning'}

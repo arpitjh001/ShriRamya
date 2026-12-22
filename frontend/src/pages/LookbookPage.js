@@ -83,7 +83,7 @@ const LookbookPage = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="absolute bottom-0 left-0 right-0 p-8">
                   <h3 className="text-2xl font-heading font-medium text-white mb-2">{item.title}</h3>
-                  <p className="text-white/90 font-accent italic mb-4">{item.description}</p>
+                  <p className="text-white/90 font-heading italic mb-4">{item.description}</p>
                   <Button data-testid={`lookbook-item-${item.id}`} asChild variant="secondary" size="sm">
                     <Link to="/products">
                       Shop Now <ArrowRight className="ml-2 h-4 w-4" />

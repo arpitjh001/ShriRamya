@@ -593,12 +593,6 @@ const AdminDashboardPage = () => {
         setLoading(false);
     };
 
-    const STATUS_COLORS = {
-        pending: '#f59e0b', processing: '#3b82f6', completed: '#10b981',
-        cancelled: '#ef4444', refunded: '#8b5cf6', failed: '#dc2626',
-        'on-hold': '#6b7280',
-    };
-
     // ---- RENDER ----
 
     // Access Gate: checking
@@ -606,12 +600,12 @@ const AdminDashboardPage = () => {
         return (
             <div style={{
                 minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: 'linear-gradient(135deg, #0f0c29 0%, #1a1035 50%, #24243e 100%)',
-                color: '#e2e8f0',
+                background: 'hsl(var(--admin-background))',
+                color: 'hsl(var(--admin-foreground))',
             }}>
                 <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '2rem', marginBottom: 16 }}>🔒</div>
-                    <p style={{ color: '#94a3b8' }}>Checking admin access...</p>
+                    <p style={{ color: 'hsl(var(--admin-line))' }}>Checking admin access...</p>
                 </div>
             </div>
         );
@@ -622,11 +616,8 @@ const AdminDashboardPage = () => {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-950 font-body relative overflow-hidden">
                 {/* Background Blobs */}
-                <div className="absolute top-0 -left-4 w-72 h-72 bg-royal-maroon/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob" />
-                <div className="absolute top-0 -right-4 w-72 h-72 bg-royal-gold/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000" />
-                <div className="absolute -bottom-8 left-20 w-72 h-72 bg-emerald-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000" />
 
-                <div className="relative z-10 w-full max-w-md p-8 rounded-3xl border border-white/10 bg-slate-900/40 shadow-luxury backdrop-blur-xl">
+                <div className="relative z-10 w-full max-w-md p-8 rounded-lg border border-white/10 bg-slate-900/40">
                     <div className="text-center space-y-4 mb-8">
                         <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-royal-maroon/10 border border-royal-maroon/20 mb-2">
                              <span className="text-4xl">🔐</span>
@@ -648,7 +639,7 @@ const AdminDashboardPage = () => {
                                 required
                                 value={loginForm.email}
                                 onChange={e => setLoginForm({ ...loginForm, email: e.target.value })}
-                                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-royal-maroon/20 focus:border-royal-maroon/50 transition-all font-mono"
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-royal-maroon/20 focus:border-royal-maroon/50 transition-all font-mono"
                             />
                         </div>
                         <div className="space-y-4">
@@ -658,7 +649,7 @@ const AdminDashboardPage = () => {
                                 required
                                 value={loginForm.password}
                                 onChange={e => setLoginForm({ ...loginForm, password: e.target.value })}
-                                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-royal-maroon/20 focus:border-royal-maroon/50 transition-all font-mono"
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-royal-maroon/20 focus:border-royal-maroon/50 transition-all font-mono"
                             />
                             {loginError && (
                                 <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg">
@@ -670,7 +661,7 @@ const AdminDashboardPage = () => {
                         <button 
                             type="submit" 
                             disabled={loginLoading} 
-                            className="w-full h-12 bg-royal-maroon text-white font-bold rounded-xl shadow-luxury hover:bg-royal-maroon/90 transition-all active:scale-[0.98] disabled:opacity-50"
+                            className="w-full h-12 bg-royal-maroon text-white font-bold rounded-lg hover:bg-royal-maroon/90 transition-all active:scale-[0.98] disabled:opacity-50"
                         >
                             {loginLoading ? 'Unlocking...' : 'Unlock Dashboard'}
                         </button>
@@ -691,7 +682,7 @@ const AdminDashboardPage = () => {
     if (adminCheck === 'denied') {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-950 font-body px-4">
-                <div className="w-full max-w-md p-8 rounded-3xl border border-rose-500/20 bg-slate-900/40 shadow-rose-900/40 backdrop-blur-xl text-center space-y-6">
+                <div className="w-full max-w-md p-8 rounded-lg border border-rose-500/20 bg-slate-900/40 text-center space-y-6">
                     <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-rose-500/10 border border-rose-500/20 mb-2">
                         <span className="text-4xl">🚫</span>
                     </div>
@@ -702,7 +693,7 @@ const AdminDashboardPage = () => {
                         </p>
                     </div>
                     
-                    <div className="p-4 bg-white/5 rounded-xl border border-white/5 space-y-2">
+                    <div className="p-4 bg-white/5 rounded-lg border border-white/5 space-y-2">
                         <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Requirement</p>
                         <p className="text-xs text-slate-300">Administrative clearance is required for this area of the vault.</p>
                     </div>
@@ -713,13 +704,13 @@ const AdminDashboardPage = () => {
                                 await authAPI.logout();
                                 setAdminCheck('login');
                             }}
-                            className="w-full py-3 bg-white/5 border border-white/10 text-white rounded-xl text-sm font-bold hover:bg-white/10 transition-colors"
+                            className="w-full py-3 bg-white/5 border border-white/10 text-white rounded-lg text-sm font-bold hover:bg-white/10 transition-colors"
                         >
                             Log into another account
                         </button>
                         <button 
                             onClick={() => navigate('/')} 
-                            className="w-full py-3 bg-royal-maroon text-white rounded-xl text-sm font-bold shadow-lg hover:bg-royal-maroon/90 transition-all font-heading"
+                            className="w-full py-3 bg-royal-maroon text-white rounded-lg text-sm font-bold hover:bg-royal-maroon/90 transition-all font-heading"
                         >
                             ← Return to Boutique
                         </button>
@@ -732,21 +723,19 @@ const AdminDashboardPage = () => {
         <div className="admin-dashboard-stage min-h-screen text-foreground font-body selection:bg-royal-maroon/10 selection:text-foreground">
             {/* Global Gradient Overlays */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-royal-maroon/5 rounded-full blur-[120px]" />
-                <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px]" />
             </div>
 
             <div className="relative z-10 p-4 md:p-8">
                 <div className="mx-auto max-w-[1600px] space-y-8">
                     {/* Navigation Bar */}
-                    <div className="admin-dashboard-nav sticky top-2 z-50 rounded-[1.75rem] p-2 shadow-luxury flex flex-wrap items-center gap-2">
+                    <div className="admin-dashboard-nav sticky top-2 z-50 rounded-lg p-2 flex flex-wrap items-center gap-2">
                         {TABS.map(tab => (
                             <button 
                                 key={tab} 
                                 onClick={() => setActiveTab(tab)} 
-                                className={`px-6 py-2.5 rounded-xl font-heading text-xs uppercase tracking-widest font-bold transition-all duration-300 ${
+                                className={`px-6 py-2.5 rounded-lg font-heading text-xs uppercase tracking-widest font-bold transition-all duration-300 ${
                                     activeTab === tab 
-                                        ? 'bg-royal-maroon text-white shadow-lg shadow-royal-maroon/20 border border-royal-maroon/20' 
+                                        ? 'bg-royal-maroon text-white border border-royal-maroon/20' 
                                         : 'text-slate-600 hover:text-foreground hover:bg-white/70 border border-transparent'
                                 }`}
                             >

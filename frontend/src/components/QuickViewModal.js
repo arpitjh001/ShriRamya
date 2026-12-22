@@ -167,7 +167,7 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="fixed bottom-0 left-0 right-0 top-auto z-[500] flex max-h-[94dvh] w-full translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-t-2xl border-x-0 border-b-0 border-t border-accent/20 bg-ivory/98 p-0 shadow-[0_-12px_44px_rgba(31,31,31,0.16)] backdrop-blur-xl sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[92vw] sm:max-w-3xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border"
+        className="fixed bottom-0 left-0 right-0 top-auto z-[500] flex max-h-[94dvh] w-full translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-t-lg border-x-0 border-b-0 border-t border-accent/20 bg-card p-0 sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[92vw] sm:max-w-3xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border"
         data-testid="quick-view-modal"
       >
         <DialogTitle className="sr-only">Quick View</DialogTitle>
@@ -181,8 +181,8 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
         ) : product ? (
           <div className="grid max-h-[94dvh] grid-cols-1 gap-4 overflow-y-auto bg-ivory p-3 sm:p-4 md:max-h-[min(88vh,660px)] md:grid-cols-[0.84fr_1fr] md:overflow-hidden md:p-5 lg:gap-6">
             {/* Image Gallery */}
-            <div className="relative self-start overflow-hidden rounded-xl border border-accent/15 bg-white p-1.5 shadow-[0_18px_48px_rgba(31,31,31,0.12)]">
-              <div className="absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/55 bg-charcoal/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+            <div className="relative self-start overflow-hidden rounded-lg border border-accent/15 bg-white p-1.5">
+              <div className="absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-sm border border-white/55 bg-charcoal/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                 <Sparkles className="h-3 w-3 text-amber-200" />
                 Quick View
               </div>
@@ -211,7 +211,7 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
                 </div>
               )}
               {hasDiscount && (
-                <div className="absolute right-3 top-3 z-20 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground shadow-sm">
+                <div className="absolute right-3 top-3 z-20 rounded-sm bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground">
                   {discount}% OFF
                 </div>
               )}
@@ -268,7 +268,7 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
                         data-testid={`qv-color-${color}`}
                         onClick={() => setSelectedColor(color)}
                         disabled={!isColorAvailable(color)}
-                        className={`h-8 w-8 rounded-full border-2 shadow-sm transition-all ${selectedColor === color ? 'scale-105 border-primary ring-2 ring-primary/25' : 'border-white ring-1 ring-accent/20 hover:scale-105'} ${!isColorAvailable(color) ? 'cursor-not-allowed opacity-35' : ''}`}
+                        className={`h-8 w-8 rounded-full border-2 transition-all ${selectedColor === color ? 'scale-105 border-primary ring-2 ring-primary/25' : 'border-white ring-1 ring-accent/20 hover:scale-105'} ${!isColorAvailable(color) ? 'cursor-not-allowed opacity-35' : ''}`}
                         style={{ backgroundColor: COLOR_MAP[color] || '#999' }}
                         title={color}
                       />
@@ -288,7 +288,7 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
                         data-testid={`qv-size-${size}`}
                         onClick={() => setSelectedSize(size)}
                         disabled={!isSizeAvailable(size)}
-                        className={`h-8 rounded-lg px-3 text-sm font-medium transition-all ${selectedSize === size ? 'bg-primary text-primary-foreground shadow-sm' : 'border border-accent/15 bg-muted/20 text-foreground hover:bg-muted/40'} ${!isSizeAvailable(size) ? 'cursor-not-allowed opacity-35 line-through' : ''}`}
+                        className={`h-8 rounded-lg px-3 text-sm font-medium transition-all ${selectedSize === size ? 'bg-primary text-primary-foreground' : 'border border-accent/15 bg-muted/20 text-foreground hover:bg-muted/40'} ${!isSizeAvailable(size) ? 'cursor-not-allowed opacity-35 line-through' : ''}`}
                       >
                         {size}
                       </button>
@@ -307,7 +307,7 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
               <div className="mb-5 flex items-center justify-between gap-4">
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Quantity</p>
-                  <div className="flex w-fit items-center overflow-hidden rounded-lg border border-accent/20 bg-muted/20 shadow-sm">
+                  <div className="flex w-fit items-center overflow-hidden rounded-lg border border-accent/20 bg-muted/20">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -336,10 +336,10 @@ const QuickViewModal = ({ open, onOpenChange, productId }) => {
 
 
               {/* Actions */}
-              <div className="sticky bottom-0 mt-auto flex flex-col gap-2.5 border-t border-accent/10 bg-ivory/95 pb-3 pt-4 backdrop-blur-md md:static md:border-t-0 md:bg-transparent md:pb-1 md:pt-1 md:backdrop-blur-0">
+              <div className="sticky bottom-0 mt-auto flex flex-col gap-2.5 border-t border-accent/10 bg-card pb-3 pt-4 md:static md:border-t-0 md:bg-transparent md:pb-1 md:pt-1">
                 <Button
                   data-testid="qv-add-to-cart"
-                  className="group relative h-12 w-full overflow-hidden rounded-xl bg-primary shadow-[0_14px_30px_rgba(122,38,38,0.22)] transition-all hover:bg-primary/90 active:scale-[0.98] disabled:shadow-none"
+                  className="group relative h-12 w-full overflow-hidden rounded-lg bg-primary transition-all hover:bg-primary/90 active:scale-[0.98]"
                   size="lg"
                   onClick={handleAddToCart}
                   disabled={addingToCart || missingOptions || isOutOfStock}

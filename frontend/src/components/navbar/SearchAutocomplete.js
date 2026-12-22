@@ -49,15 +49,15 @@ const SearchAutocomplete = ({ isOpen, onClose }) => {
            initial={{ opacity: 0 }}
            animate={{ opacity: 1 }}
            exit={{ opacity: 0 }}
-           className="fixed inset-0 z-[100] bg-charcoal/40 backdrop-blur-luxury flex flex-col items-center pt-24 px-4"
+           className="fixed inset-0 z-[100] bg-charcoal/40 flex flex-col items-center pt-24 px-4"
            onClick={onClose}
         >
           <motion.div
-            initial={{ y: -50, scale: 0.9 }}
-            animate={{ y: 0, scale: 1 }}
-            exit={{ y: -50, scale: 0.9 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="w-full max-w-3xl bg-ivory rounded-3xl shadow-luxury-lg overflow-hidden flex flex-col"
+            initial={{ y: -16 }}
+            animate={{ y: 0 }}
+            exit={{ y: -16 }}
+            transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+            className="w-full max-w-3xl bg-ivory rounded-lg shadow-overlay overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Input Section */}
@@ -70,7 +70,7 @@ const SearchAutocomplete = ({ isOpen, onClose }) => {
                   placeholder="What are you looking for today?"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="w-full bg-transparent border-none outline-none text-xl font-body text-charcoal placeholder:text-charcoal/30"
+                  className="w-full bg-transparent border-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 text-xl font-body text-charcoal placeholder:text-charcoal/30"
                 />
               </form>
               <button 
@@ -93,7 +93,7 @@ const SearchAutocomplete = ({ isOpen, onClose }) => {
                     <button
                       key={item}
                       onClick={() => { setQuery(item); }}
-                      className="px-4 py-2 bg-charcoal/5 hover:bg-royal-maroon hover:text-white rounded-full text-sm transition-all"
+                      className="px-4 py-2 bg-charcoal/5 hover:bg-royal-maroon hover:text-white rounded-md text-sm transition-all"
                     >
                       {item}
                     </button>

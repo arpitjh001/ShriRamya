@@ -113,7 +113,7 @@ const AdminBlogsPage = () => {
                     <p className="text-muted-foreground italic font-medium">Curate and manage the stories of Shri Ramya heritage.</p>
                 </div>
                 <div className="flex gap-4">
-                    <Button asChild className="rounded-xl px-6 bg-royal-maroon hover:bg-royal-maroon/90 shadow-luxury transition-all active:scale-95 border-none">
+                    <Button asChild className="rounded-lg px-6 bg-royal-maroon hover:bg-royal-maroon/90 transition-all active:scale-95 border-none">
                         <Link to="/admin/blog/new">
                             <Plus className="w-4 h-4 mr-2" /> New Story
                         </Link>
@@ -124,9 +124,9 @@ const AdminBlogsPage = () => {
             {/* Quick Stats */}
             {stats && (
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <div className="bg-white border border-border p-6 rounded-2xl shadow-luxury-sm group hover:border-royal-gold/30 transition-all">
+                    <div className="bg-white border border-border p-6 rounded-lg group hover:border-royal-gold/30 transition-all">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-royal-gold/10 flex items-center justify-center border border-royal-gold/20 group-hover:scale-110 transition-transform">
+                            <div className="w-12 h-12 rounded-lg bg-royal-gold/10 flex items-center justify-center border border-royal-gold/20 group-hover:scale-110 transition-transform">
                                 <Eye className="w-6 h-6 text-royal-gold" />
                             </div>
                             <div>
@@ -138,9 +138,9 @@ const AdminBlogsPage = () => {
                         </div>
                     </div>
                     
-                    <div className="bg-white border border-border p-6 rounded-2xl shadow-luxury-sm group hover:border-emerald-500/30 transition-all">
+                    <div className="bg-white border border-border p-6 rounded-lg group hover:border-emerald-500/30 transition-all">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 group-hover:scale-110 transition-transform">
+                            <div className="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 group-hover:scale-110 transition-transform">
                                 <CheckCircle className="w-6 h-6 text-emerald-500" />
                             </div>
                             <div>
@@ -152,9 +152,9 @@ const AdminBlogsPage = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white border border-border p-6 rounded-2xl shadow-luxury-sm group hover:border-royal-maroon/30 transition-all">
+                    <div className="bg-white border border-border p-6 rounded-lg group hover:border-royal-maroon/30 transition-all">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-royal-maroon/10 flex items-center justify-center border border-royal-maroon/20 group-hover:scale-110 transition-transform">
+                            <div className="w-12 h-12 rounded-lg bg-royal-maroon/10 flex items-center justify-center border border-royal-maroon/20 group-hover:scale-110 transition-transform">
                                 <MessageSquare className="w-6 h-6 text-royal-maroon" />
                             </div>
                             <div>
@@ -164,9 +164,9 @@ const AdminBlogsPage = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white border border-border p-6 rounded-2xl shadow-luxury-sm group hover:border-amber-500/30 transition-all">
+                    <div className="bg-white border border-border p-6 rounded-lg group hover:border-amber-500/30 transition-all">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20 group-hover:scale-110 transition-transform">
+                            <div className="w-12 h-12 rounded-lg bg-amber-500/10 flex items-center justify-center border border-amber-500/20 group-hover:scale-110 transition-transform">
                                 <BarChart2 className="w-6 h-6 text-amber-500" />
                             </div>
                             <div>
@@ -185,7 +185,7 @@ const AdminBlogsPage = () => {
                     <input
                         type="text"
                         placeholder="Search heritage stories..."
-                        className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-border bg-white text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-royal-maroon/20 focus:border-royal-maroon/50 outline-none transition-all font-medium shadow-luxury-sm"
+                        className="w-full pl-12 pr-4 py-3.5 rounded-lg border border-border bg-white text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-royal-maroon/20 focus:border-royal-maroon/50 outline-none transition-all font-medium"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && fetchData({ search: e.currentTarget.value })}
@@ -199,8 +199,8 @@ const AdminBlogsPage = () => {
                                 setFilterStatus(s);
                                 fetchData({ status: s });
                             }}
-                            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest border transition-all whitespace-nowrap ${filterStatus === s
-                                    ? 'bg-royal-maroon text-white border-royal-maroon/50 shadow-lg'
+                            className={`px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest border transition-all whitespace-nowrap ${filterStatus === s
+                                    ? 'bg-royal-maroon text-white border-royal-maroon/50'
                                     : 'bg-white/5 text-slate-500 border-white/5 hover:border-white/20 hover:text-white'
                                 }`}
                         >
@@ -211,7 +211,7 @@ const AdminBlogsPage = () => {
             </div>
 
             {/* Table Area */}
-            <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden shadow-luxury">
+            <div className="bg-slate-900/40 border border-white/10 rounded-lg overflow-hidden">
                 <div className="overflow-x-auto overflow-y-hidden">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -254,7 +254,7 @@ const AdminBlogsPage = () => {
                                 <tr key={post.id} className="group hover:bg-white/[0.03] transition-colors">
                                     <td className="px-6 py-5">
                                         <div className="flex items-center gap-4">
-                                            <div className="w-20 h-12 rounded-xl border border-white/10 overflow-hidden bg-slate-800 flex-shrink-0 relative">
+                                            <div className="w-20 h-12 rounded-lg border border-white/10 overflow-hidden bg-slate-800 flex-shrink-0 relative">
                                                 {thumbnail ? (
                                                     <img src={thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                                 ) : (
@@ -262,7 +262,6 @@ const AdminBlogsPage = () => {
                                                         <span className="text-[8px] text-slate-600 font-bold uppercase tracking-tighter">Shri Ramya</span>
                                                     </div>
                                                 )}
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                                             </div>
                                             <div>
                                                 <p className="font-heading font-bold text-white mb-1 line-clamp-1 group-hover:text-royal-gold transition-colors">{post.title}</p>
@@ -309,7 +308,7 @@ const AdminBlogsPage = () => {
                                     </td>
                                     <td className="px-6 py-5 text-right">
                                         <div className="flex items-center justify-end gap-2">
-                                            <Button asChild variant="ghost" size="icon" className="h-9 w-9 bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 text-slate-400 hover:text-royal-gold rounded-xl transition-all border-none">
+                                            <Button asChild variant="ghost" size="icon" className="h-9 w-9 bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 text-slate-400 hover:text-royal-gold rounded-lg transition-all border-none">
                                                 <Link to={`/admin/blog/${post.id}/edit`}>
                                                     <Edit className="w-4 h-4" />
                                                 </Link>
@@ -321,7 +320,7 @@ const AdminBlogsPage = () => {
                                                 <Button 
                                                     onClick={() => handleStatusMove(post.id, 'published')} 
                                                     variant="ghost" size="icon" 
-                                                    className="h-9 w-9 bg-emerald-500/5 border border-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-xl transition-all border-none"
+                                                    className="h-9 w-9 bg-emerald-500/5 border border-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-lg transition-all border-none"
                                                     title="Vault: Publish"
                                                 >
                                                     <CheckCircle className="w-4 h-4" />
@@ -331,7 +330,7 @@ const AdminBlogsPage = () => {
                                                 <Button 
                                                     onClick={() => handleStatusMove(post.id, 'archived')} 
                                                     variant="ghost" size="icon" 
-                                                    className="h-9 w-9 bg-slate-500/5 border border-white/10 hover:bg-white/10 text-slate-400 rounded-xl transition-all border-none"
+                                                    className="h-9 w-9 bg-slate-500/5 border border-white/10 hover:bg-white/10 text-slate-400 rounded-lg transition-all border-none"
                                                     title="Vault: Archive"
                                                 >
                                                     <Archive className="w-4 h-4" />
@@ -341,7 +340,7 @@ const AdminBlogsPage = () => {
                                                 <Button 
                                                     onClick={() => handleDelete(post.id)} 
                                                     variant="ghost" size="icon" 
-                                                    className="h-9 w-9 bg-rose-500/5 border border-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-xl transition-all border-none"
+                                                    className="h-9 w-9 bg-rose-500/5 border border-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg transition-all border-none"
                                                     title="Vault: Purge"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
