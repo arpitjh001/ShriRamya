@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
-const nonSrvUrl = "mongodb://arpitjh001:DpyoKp8in9QBhoqW@ac-e7drapw-shard-00-00.wwimqmj.mongodb.net:27017,ac-e7drapw-shard-00-01.wwimqmj.mongodb.net:27017,ac-e7drapw-shard-00-02.wwimqmj.mongodb.net:27017/shriramya?tls=true&authSource=admin&replicaSet=atlas-10ml3p-shard-0&retryWrites=true&w=majority&appName=ShriRamya-Cluster";
+// Read the connection string from the environment; never commit it.
+const nonSrvUrl = process.env.MONGO_URL || process.env.MONGODB_URI;
+if (!nonSrvUrl) {
+  console.error('Set MONGO_URL (or MONGODB_URI) to the database connection string before running this script.');
+  process.exit(1);
+}
 
 async function diagnose() {
   try {
