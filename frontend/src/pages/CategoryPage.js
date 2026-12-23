@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard';
 import { categoriesAPI, productsAPI } from '../services/api';
 import { trackAnalyticsEvent } from '../services/analyticsTracker';
+import { isHiddenCategorySlug } from '../constants/hiddenCategories';
+import NotFoundPage from './NotFoundPage';
 
 const titleizeCategorySlug = (value = '') => {
     const decodedValue = (() => {
@@ -50,7 +52,7 @@ const getProductKey = (product = {}, index) => (
     `category-product-${index}`
 );
 
-const CategoryPage = () => {
+const CategoryPageContent = () => {
     const { slug } = useParams();
     const [category, setCategory] = useState(null);
     const [products, setProducts] = useState([]);
@@ -259,6 +261,13 @@ const CategoryPage = () => {
             </div>
         </div>
     );
+};
+
+// Hidden categories (see constants/hiddenCategories.js) show "Page not found".
+const CategoryPage = () => {
+    const { slug } = useParams();
+    if (isHiddenCategorySlug(slug)) return <NotFoundPage />;
+    return <CategoryPageContent />;
 };
 
 export default CategoryPage;

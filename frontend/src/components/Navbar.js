@@ -84,12 +84,6 @@ const Navbar = ({ isHome = false }) => {
       slug: 'home-lifestyle', 
       image: '/images/premium/anarkali_model_high_res_1773311100000_1773311004972.png',
       subcategories: ['Bed Linen', 'Table Decor', 'Artisanal Gifts', 'Wellness'] 
-    },
-    { 
-      name: 'Jewellery', 
-      slug: 'jewellery', 
-      image: '/images/premium/jewellery_model_high_res_1773311100000_1773311171859.png',
-      subcategories: ['Necklaces', 'Earrings', 'Bangles', 'Rings', 'Set Pieces'] 
     }
   ], []);
 

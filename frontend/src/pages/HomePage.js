@@ -65,12 +65,6 @@ const homeLifestyleTiles = [
   },
 ];
 
-const jewelleryTiles = [
-  { name: 'Statement Collections', category: 'jewellery', image: `${IMG}/jewellery-statement.webp` },
-  { name: 'Earrings & Jhumkas', category: 'earrings', image: `${IMG}/jewellery-earrings.webp` },
-  { name: 'Luxury Bangles', category: 'bangles', image: `${IMG}/jewellery-bangles.webp` },
-];
-
 const promotions = [
   {
     title: 'Royal Wedding Edit',
@@ -107,7 +101,6 @@ const insiderBenefits = [
 const insiderInterestOptions = [
   { value: 'women-wear', label: 'Women Wear' },
   { value: 'festive-wear', label: 'Festive Wear' },
-  { value: 'jewellery', label: 'Jewellery' },
   { value: 'home-lifestyle', label: 'Home Lifestyle' },
 ];
 
@@ -339,51 +332,6 @@ const HomePage = () => {
               </Reveal>
             );
           })}
-        </div>
-      </Section>
-
-      {/* Semi Precious Jewellery */}
-      <Section id="jewellery" className="border-t border-accent/40">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-          <Reveal>
-            <div className="aspect-[4/5] overflow-hidden rounded-sm bg-muted">
-              <img
-                src={`${IMG}/jewellery.webp`}
-                alt="Model wearing a gemstone necklace and jhumkas"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </Reveal>
-          <div>
-            <SectionHeader eyebrow="Heritage Ornamentation" title="Semi Precious Jewellery" className="mb-10 md:mb-12">
-              Ethereal craftsmanship meets modern brilliance. Each ornament is a tribute to the storied traditions of
-              Indian royale.
-            </SectionHeader>
-            <ul className="border-t border-accent/60">
-              {jewelleryTiles.map((tile) => (
-                <li key={tile.category} className="border-b border-accent/60">
-                  <Link to={categoryPath(tile.category)} className="group flex items-center gap-5 py-5 md:gap-8">
-                    <img
-                      src={tile.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-20 w-20 shrink-0 rounded-sm object-cover md:h-28 md:w-28"
-                    />
-                    <h3 className="flex-1 text-2xl text-foreground transition-colors group-hover:text-primary md:text-3xl">
-                      {tile.name}
-                    </h3>
-                    <ArrowRight
-                      className="h-5 w-5 shrink-0 text-gold-deep transition-transform duration-500 group-hover:translate-x-1"
-                      strokeWidth={1.5}
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </Section>
 
