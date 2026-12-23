@@ -3,6 +3,7 @@ import { X, ChevronDown, ChevronUp, Filter } from 'lucide-react';
 import { Button } from './ui/button';
 import { Slider } from './ui/slider';
 import { formatPrice } from '../utils';
+import { isHiddenCategorySlug } from '../constants/hiddenCategories';
 
 // ==========================================
 // CHECKBOX GROUP COMPONENT
@@ -515,7 +516,7 @@ const FilterSidebar = ({
   const brandOptions = toOptionsArray(brands);
   const materialOptions = toOptionsArray(materials);
 
-  const categoryOptions = Object.entries(categories).map(([slug, data]) => ({
+  const categoryOptions = Object.entries(categories).filter(([slug]) => !isHiddenCategorySlug(slug)).map(([slug, data]) => ({
     value: slug,
     name: data.name,
     count: data.count
