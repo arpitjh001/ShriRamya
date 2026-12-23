@@ -67,7 +67,9 @@ const imageSchema = new mongoose.Schema(
   }
 );
 
-// TTL index: automatically delete after 90 days if not referenced
-imageSchema.index({ createdAt: 1 }, { expireAfterSeconds: 7776000 });
+// No expiry index here. Product, category and banner photos live only in this
+// collection, so they must be kept for as long as something points at them.
+// An earlier 90-day TTL index on createdAt deleted every photo 90 days after
+// upload; removeImageExpiryIndexes() drops it from existing databases.
 
 module.exports = mongoose.model('Image', imageSchema);
