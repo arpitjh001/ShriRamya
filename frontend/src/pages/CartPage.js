@@ -188,7 +188,7 @@ const CartPage = () => {
                     exit={{ opacity: 0, x: -100, height: 0 }}
                     transition={{ duration: 0.3 }}
                     data-testid={`cart-item-${itemKey}`}
-                    className="flex gap-4 p-4 border border-border rounded bg-background hover:shadow-md transition-shadow"
+                    className="flex gap-4 p-4 border border-border rounded bg-background transition-shadow"
                   >
                     <Link
                       to={`/products/${productId}`}

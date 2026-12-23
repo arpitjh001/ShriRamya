@@ -491,7 +491,7 @@ const ProductDetailPage = () => {
     return (
       <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div className="aspect-[3/4] bg-charcoal/5 animate-pulse rounded-2xl" />
+          <div className="aspect-[3/4] bg-charcoal/5 animate-pulse rounded-lg" />
           <div className="space-y-6">
             <div className="h-4 w-1/4 bg-charcoal/5 animate-pulse rounded" />
             <div className="h-12 w-3/4 bg-charcoal/5 animate-pulse rounded" />
@@ -594,7 +594,7 @@ const ProductDetailPage = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-background min-h-screen">
       <SEOMeta 
         title={product?.name}
         description={product?.description?.slice(0, 160) || `Buy ${product?.name} at ShriRamya - Premium Indian Handloom`}
@@ -631,24 +631,24 @@ const ProductDetailPage = () => {
               <div className="mx-auto w-full max-w-[480px]">
                 <motion.div
                   layoutId={`product-hero-${product.id}`}
-                  className="relative overflow-hidden rounded-2xl border border-accent/15 bg-white p-2 shadow-[0_24px_70px_rgba(31,31,31,0.12)]"
+                  className="relative overflow-hidden rounded-lg border border-accent/15 bg-white p-2"
                   data-testid="product-detail-image-frame"
                 >
-                  <div className="pointer-events-none absolute inset-2 z-10 rounded-xl ring-1 ring-inset ring-white/50" />
-                  <div className="absolute left-4 top-4 z-20 rounded-full border border-white/60 bg-charcoal/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                  <div className="pointer-events-none absolute inset-2 z-10 rounded-lg ring-1 ring-inset ring-white/50" />
+                  <div className="absolute left-4 top-4 z-20 rounded-sm border border-white/60 bg-charcoal/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
                     Standard Fit
                   </div>
                   {hasDiscount && (
-                    <div className="absolute right-4 top-4 z-20 rounded-full bg-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground shadow-sm">
+                    <div className="absolute right-4 top-4 z-20 rounded-sm bg-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground">
                       {Math.round(((regularPrice - salePrice) / regularPrice) * 100)}% Off
                     </div>
                   )}
                   {product.luxury_collection && (
                     <div className="absolute bottom-4 left-4 z-20">
-                      <LuxuryBadge className="border-white/50 bg-white/85 px-3 py-1.5 backdrop-blur-md" />
+                      <LuxuryBadge className="border-white/50 bg-white/85 px-3 py-1.5" />
                     </div>
                   )}
-                  <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f7f4ef]">
+                  <div className="aspect-[4/5] w-full overflow-hidden rounded-lg bg-muted">
                     <img
                       src={activeImage}
                       alt={product.name}
@@ -665,7 +665,7 @@ const ProductDetailPage = () => {
                         key={img}
                         type="button"
                         onClick={() => setSelectedImage(index)}
-                        className={`h-[74px] w-[58px] shrink-0 overflow-hidden rounded-xl border bg-white p-1 transition-all duration-300 sm:h-[92px] sm:w-[74px] lg:h-auto lg:w-full lg:aspect-[4/5] ${
+                        className={`h-[74px] w-[58px] shrink-0 overflow-hidden rounded-lg border bg-white p-1 transition-all duration-300 sm:h-[92px] sm:w-[74px] lg:h-auto lg:w-full lg:aspect-[4/5] ${
                           selectedImage === index
                             ? 'border-primary ring-2 ring-primary/20'
                             : 'border-accent/20 opacity-75 hover:border-accent/50 hover:opacity-100'
@@ -687,14 +687,14 @@ const ProductDetailPage = () => {
 
           {/* Right Column: Information (Sticky) */}
           <div className="min-w-0 lg:col-span-5 h-fit lg:sticky lg:top-24 space-y-5 lg:max-w-[500px]">
-            <div className="rounded-2xl border border-accent/10 bg-white/90 p-4 shadow-[0_18px_50px_rgba(31,31,31,0.07)] backdrop-blur sm:p-5">
+            <div className="rounded-lg border border-accent/10 bg-white/90 p-4 sm:p-5">
               <div className="mb-3 flex items-start justify-between gap-4">
-                <span className="rounded-full bg-primary/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary/75">
+                <span className="rounded-sm bg-primary/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary/75">
                   {categoryLabel}
                 </span>
                 <button
                   onClick={handleToggleWishlist}
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/15 bg-white shadow-sm transition-colors ${wish ? 'text-royal-maroon' : 'text-charcoal/45 hover:text-royal-maroon'}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/15 bg-white transition-colors ${wish ? 'text-royal-maroon' : 'text-charcoal/45 hover:text-royal-maroon'}`}
                   data-testid="wishlist-btn"
                   aria-label={wish ? 'Remove from wishlist' : 'Add to wishlist'}
                 >
@@ -711,7 +711,7 @@ const ProductDetailPage = () => {
                 {hasDiscount && (
                   <>
                     <span className="text-lg text-charcoal/35 line-through decoration-royal-maroon/30">{formatPrice(regularPrice)}</span>
-                    <span className="rounded-full bg-royal-maroon/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.13em] text-royal-maroon">
+                    <span className="rounded-sm bg-royal-maroon/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.13em] text-royal-maroon">
                       {Math.round(((regularPrice - salePrice) / regularPrice) * 100)}% Off
                     </span>
                   </>
@@ -729,7 +729,7 @@ const ProductDetailPage = () => {
                 {productHighlights.map((highlight) => {
                   const Icon = highlight.icon;
                   return (
-                    <div key={highlight.label} className={`min-w-0 rounded-xl border px-3 py-3 ${highlight.className}`}>
+                    <div key={highlight.label} className={`min-w-0 rounded-lg border px-3 py-3 ${highlight.className}`}>
                       <Icon className="mb-1.5 h-4 w-4" />
                       <p className="text-[9px] font-bold uppercase tracking-[0.14em] opacity-60">{highlight.label}</p>
                       <p className="mt-0.5 truncate text-xs font-semibold text-charcoal">{highlight.value}</p>
@@ -744,8 +744,8 @@ const ProductDetailPage = () => {
                 {fitDetails.map((detail) => {
                   const Icon = detail.icon;
                   return (
-                    <div key={detail.label} className="flex items-center gap-3 rounded-xl border border-accent/15 bg-muted/20 px-3 py-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+                    <div key={detail.label} className="flex items-center gap-3 rounded-lg border border-accent/15 bg-muted/20 px-3 py-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-primary">
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
@@ -759,7 +759,7 @@ const ProductDetailPage = () => {
             )}
 
             {/* Selection Options - Variant Matrix System */}
-            <div className="space-y-5 rounded-2xl border border-accent/10 bg-white/80 p-4 shadow-sm">
+            <div className="space-y-5 rounded-lg border border-accent/10 bg-white/80 p-4">
               {/* Color Selection - Variant Matrix */}
               {availableColors.length > 0 && (
                 <div className="space-y-3">
@@ -782,17 +782,17 @@ const ProductDetailPage = () => {
                           key={index}
                           onClick={() => handleColorSelect(color)}
                           disabled={!hasStock}
-                          className={`relative flex h-10 w-10 items-center justify-center rounded-full bg-white p-1 shadow-sm transition-all duration-300 ${
+                          className={`relative flex h-10 w-10 items-center justify-center rounded-full bg-white p-1 transition-all duration-300 ${
                             isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-white scale-105' : 'ring-1 ring-accent/15'
                           } ${!hasStock ? 'opacity-30 cursor-not-allowed' : 'hover:scale-105'}`}
                           aria-label={`Select ${color}`}
                         >
                           <div
-                            className="h-full w-full rounded-full border border-charcoal/10 shadow-inner"
+                            className="h-full w-full rounded-full border border-charcoal/10"
                             style={{ backgroundColor: swatchBg }}
                           />
                           {!hasStock && (
-                            <div className="absolute inset-0 bg-white/60 backdrop-blur-[1px] rounded-full flex items-center justify-center">
+                            <div className="absolute inset-0 bg-white/60 rounded-full flex items-center justify-center">
                               <span className="text-[8px] font-bold text-charcoal">SOLD</span>
                             </div>
                           )}
@@ -826,15 +826,15 @@ const ProductDetailPage = () => {
                           key={index}
                           disabled={!isAvailable}
                           onClick={() => handleSizeSelect(size)}
-                          className={`relative flex h-11 min-w-[48px] items-center justify-center rounded-xl border px-3 text-sm font-bold transition-all duration-300 ${
+                          className={`relative flex h-11 min-w-[48px] items-center justify-center rounded-lg border px-3 text-sm font-bold transition-all duration-300 ${
                             isSelected
-                              ? 'bg-charcoal text-white border-charcoal shadow-md'
+                              ? 'bg-charcoal text-white border-charcoal'
                               : 'bg-white text-charcoal border-accent/20 hover:border-charcoal/60'
                           } ${!isAvailable ? 'opacity-20 cursor-not-allowed grayscale' : ''}`}
                         >
                           {size}
                           {!isAvailable && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-xl">
+                            <div className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-lg">
                               <span className="text-[8px] font-bold text-charcoal/50 rotate-12">SOLD OUT</span>
                             </div>
                           )}
@@ -876,7 +876,7 @@ const ProductDetailPage = () => {
                 <Button
                   onClick={handleAddToCart}
                   disabled={productOutOfStock}
-                  className="h-12 w-full rounded-xl bg-charcoal px-4 text-center text-xs font-bold uppercase leading-tight tracking-[0.14em] text-white shadow-[0_16px_34px_rgba(31,31,31,0.18)] transition-all hover:bg-black disabled:cursor-not-allowed disabled:bg-charcoal/20 disabled:text-charcoal/45 sm:flex-[2]"
+                  className="h-12 w-full rounded-lg bg-charcoal px-4 text-center text-xs font-bold uppercase leading-tight tracking-[0.14em] text-white transition-all hover:bg-black disabled:cursor-not-allowed disabled:bg-charcoal/20 disabled:text-charcoal/45 sm:flex-[2]"
                 >
                   <ShoppingBag className="mr-3 h-5 w-5 shrink-0" />
                   {productOutOfStock ? 'Sold Out' : 'Add to Shopping Bag'}
@@ -891,7 +891,7 @@ const ProductDetailPage = () => {
                     }
                   }}
                   disabled={productOutOfStock}
-                  className="h-12 w-full rounded-xl border-charcoal/25 bg-white px-4 text-center text-xs font-bold uppercase leading-tight tracking-[0.14em] transition-all hover:border-charcoal hover:bg-muted/30 disabled:cursor-not-allowed disabled:border-charcoal/10 disabled:bg-charcoal/5 disabled:text-charcoal/40 sm:flex-1"
+                  className="h-12 w-full rounded-lg border-charcoal/25 bg-white px-4 text-center text-xs font-bold uppercase leading-tight tracking-[0.14em] transition-all hover:border-charcoal hover:bg-muted/30 disabled:cursor-not-allowed disabled:border-charcoal/10 disabled:bg-charcoal/5 disabled:text-charcoal/40 sm:flex-1"
                 >
                   Buy Now
                 </Button>
@@ -905,7 +905,7 @@ const ProductDetailPage = () => {
                   const text = `Check out ${product.name} at Rs.${displayPrice.toLocaleString()} on ShriRamya!`;
                   window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/20 bg-[#25D366]/10 py-3 text-sm font-semibold text-[#1E9F53] transition-colors hover:bg-[#25D366]/20"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-whatsapp/20 bg-whatsapp/10 py-3 text-sm font-semibold text-whatsapp-foreground transition-colors hover:bg-whatsapp/20"
               >
                 <Share2 className="w-4 h-4" /> Share on WhatsApp
               </button>
@@ -915,7 +915,7 @@ const ProductDetailPage = () => {
               {serviceNotes.map((note) => {
                 const Icon = note.icon;
                 return (
-                  <div key={note.label} className="rounded-xl border border-accent/10 bg-muted/20 px-2.5 py-3 text-center">
+                  <div key={note.label} className="rounded-lg border border-accent/10 bg-muted/20 px-2.5 py-3 text-center">
                     <Icon className="mx-auto mb-1.5 h-4 w-4 text-primary" />
                     <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-charcoal/40">{note.label}</p>
                     <p className="mt-0.5 truncate text-[11px] font-semibold text-charcoal/75">{note.value}</p>
@@ -939,7 +939,7 @@ const ProductDetailPage = () => {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                <div key={item.id} className="group rounded-2xl border border-accent/10 bg-white/70 px-4">
+                <div key={item.id} className="group rounded-lg border border-accent/10 bg-white/70 px-4">
                   <button
                     onClick={() => toggleAccordion(item.id)}
                     data-testid={`accordion-${item.id}`}
@@ -966,7 +966,7 @@ const ProductDetailPage = () => {
                             {(product.fabric || materialGuide.description) && (
                               <div>
                                 {product.fabric && (
-                                  <span className="inline-block text-xs font-bold uppercase tracking-widest text-royal-maroon/70 bg-royal-maroon/5 px-3 py-1 rounded-full mb-3">
+                                  <span className="inline-block text-xs font-bold uppercase tracking-widest text-royal-maroon/70 bg-royal-maroon/5 px-3 py-1 rounded-sm mb-3">
                                     {materialGuideLabel}
                                   </span>
                                 )}
@@ -981,10 +981,10 @@ const ProductDetailPage = () => {
                             {/* Properties */}
                             {materialGuide.properties.length > 0 && (
                               <div>
-                                <h4 className="text-[10px] uppercase font-bold tracking-widest text-charcoal/40 mb-2">Key Properties</h4>
+                                <h4 className="font-body text-[10px] uppercase font-bold tracking-widest text-charcoal/40 mb-2">Key Properties</h4>
                                 <div className="flex flex-wrap gap-2">
                                   {materialGuide.properties.map((prop, i) => (
-                                    <span key={i} className="text-xs font-medium text-charcoal/70 bg-charcoal/[0.03] border border-charcoal/8 px-3 py-1.5 rounded-lg">
+                                    <span key={i} className="text-xs font-medium text-charcoal/70 bg-charcoal/[0.03] border border-charcoal/10 px-3 py-1.5 rounded-lg">
                                       {prop}
                                     </span>
                                   ))}
@@ -995,7 +995,7 @@ const ProductDetailPage = () => {
                             {/* Care Instructions */}
                             {materialGuide.care.length > 0 && (
                               <div>
-                                <h4 className="text-[10px] uppercase font-bold tracking-widest text-charcoal/40 mb-2">Care Instructions</h4>
+                                <h4 className="font-body text-[10px] uppercase font-bold tracking-widest text-charcoal/40 mb-2">Care Instructions</h4>
                                 <ul className="space-y-1.5">
                                   {materialGuide.care.map((instruction, i) => (
                                     <li key={i} className="text-sm text-charcoal/60 font-medium flex items-start gap-2">
@@ -1030,16 +1030,16 @@ const ProductDetailPage = () => {
 
             {/* Specs Grid */}
             {productSpecs.length > 0 && (
-              <div className="rounded-2xl border border-accent/10 bg-muted/15 p-4">
+              <div className="rounded-lg border border-accent/10 bg-muted/15 p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/70">Product Parameters</h2>
+                  <h2 className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/70">Product Parameters</h2>
                   <Sparkles className="h-4 w-4 text-primary/45" />
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {productSpecs.map((spec) => {
                     const Icon = spec.icon;
                     return (
-                      <div key={`${spec.label}-${spec.value}`} className="flex min-w-0 items-center gap-3 rounded-xl bg-white px-3 py-3">
+                      <div key={`${spec.label}-${spec.value}`} className="flex min-w-0 items-center gap-3 rounded-lg bg-white px-3 py-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/5 text-primary">
                           <Icon className="h-4 w-4" />
                         </span>
@@ -1058,7 +1058,7 @@ const ProductDetailPage = () => {
             {(product.category === 'Women Ethnic Wear' || product.subcategory?.includes('Saree')) && (
               <button 
                 onClick={() => setTryOnModalOpen(true)}
-                className="w-full h-16 rounded-2xl bg-gradient-to-r from-royal-maroon/5 to-charcoal/5 border border-charcoal/10 flex items-center justify-center gap-3 hover:shadow-lg transition-all"
+                className="w-full h-16 rounded-lg bg-muted border border-charcoal/10 flex items-center justify-center gap-3 transition-all"
               >
                 <Sparkles className="w-5 h-5 text-royal-maroon" />
                 <span className="text-sm font-bold uppercase tracking-widest text-charcoal">Virtual Try-On</span>
@@ -1104,7 +1104,7 @@ const ProductDetailPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white rounded-xl p-6 border border-charcoal/5 shadow-sm"
+                  className="bg-white rounded-lg p-6 border border-charcoal/5"
                   data-testid={`review-${i}`}
                 >
                   <div className="flex items-center gap-2 mb-3">
@@ -1113,7 +1113,7 @@ const ProductDetailPage = () => {
                         <Star key={s} className={`w-4 h-4 ${s <= review.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-200'}`} />
                       ))}
                     </div>
-                    {review.verified && <span className="text-xs bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium">Verified</span>}
+                    {review.verified && <span className="text-xs bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-sm font-medium">Verified</span>}
                   </div>
                   <p className="text-sm text-charcoal/80 mb-3 leading-relaxed">{review.comment}</p>
                   <p className="text-xs text-muted-foreground font-medium">{review.user}</p>

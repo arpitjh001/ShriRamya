@@ -97,11 +97,11 @@ const BlogPostPage = () => {
 
     if (loading) {
         return (
-            <div className="px-6 md:px-12 lg:px-24 py-16 bg-gradient-to-b from-background to-accent/5 max-w-4xl mx-auto">
+            <div className="px-6 md:px-12 lg:px-24 py-16 bg-background max-w-4xl mx-auto">
                 <div className="h-8 bg-muted animate-pulse rounded w-32 mb-12" />
                 <div className="h-16 bg-muted animate-pulse rounded mb-6" />
                 <div className="h-6 bg-muted animate-pulse rounded w-64 mb-12" />
-                <div className="aspect-[21/9] bg-muted animate-pulse rounded-2xl mb-12" />
+                <div className="aspect-[21/9] bg-muted animate-pulse rounded-lg mb-12" />
                 <div className="space-y-4">
                     {[...Array(8)].map((_, i) => (
                         <div key={i} className="h-4 bg-muted animate-pulse rounded w-full" />
@@ -137,7 +137,7 @@ const BlogPostPage = () => {
     }
 
     return (
-        <article className="min-h-screen bg-gradient-to-b from-background to-accent/5 pb-24">
+        <article className="min-h-screen bg-background pb-24">
             {post && (
                 <SEOMeta
                     title={post.seo_title || post.title}
@@ -162,7 +162,7 @@ const BlogPostPage = () => {
 
                 <div className="mb-8 flex flex-wrap gap-2">
                     {post.categories?.map((cat, i) => (
-                        <span key={i} className="bg-secondary/10 text-secondary text-xs font-medium px-3 py-1 rounded-full border border-secondary/20 uppercase tracking-widest">
+                        <span key={i} className="bg-secondary/10 text-secondary text-xs font-medium px-3 py-1 rounded-sm border border-secondary/20 uppercase tracking-widest">
                             {cat}
                         </span>
                     ))}
@@ -223,13 +223,12 @@ const BlogPostPage = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.3 }}
                 >
-                    <div className="aspect-[21/9] md:aspect-[2.5/1] rounded-2xl overflow-hidden shadow-luxury-lg border border-border/50 relative">
+                    <div className="aspect-[21/9] md:aspect-[2.5/1] rounded-lg overflow-hidden border border-border/50 relative">
                         <img
                             src={post.image}
                             alt="Featured"
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                     </div>
                 </motion.div>
             )}
@@ -244,11 +243,11 @@ const BlogPostPage = () => {
                 <div className={`${post.isJournal ? 'journal-content' : 'prose prose-lg md:prose-xl prose-stone'} max-w-none 
           prose-headings:font-heading prose-headings:font-medium 
           prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl 
-          ${post.isJournal ? 'prose-p:font-editorial prose-p:leading-[1.8] prose-p:text-current' : ''}
+          ${post.isJournal ? 'prose-p:font-heading prose-p:leading-[1.8] prose-p:text-current' : ''}
           prose-a:text-primary hover:prose-a:text-secondary prose-a:transition-colors
           prose-img:rounded-none prose-img:shadow-none
           prose-blockquote:border-none prose-blockquote:bg-transparent prose-blockquote:p-0 prose-blockquote:font-heading prose-blockquote:text-3xl
-          prose-li:text-current ${post.isJournal ? 'font-editorial' : ''}
+          prose-li:text-current ${post.isJournal ? 'font-heading' : ''}
           prose-strong:text-foreground`}>
                     <HTMLRenderer html={post.content} isBody={true} useJournal={post.isJournal} />
                 </div>
@@ -258,7 +257,7 @@ const BlogPostPage = () => {
                     <Tag className="w-5 h-5 text-muted-foreground" />
                     <div className="flex flex-wrap gap-2">
                         {post.tags?.map((tag, i) => (
-                            <span key={i} className="bg-accent/10 hover:bg-accent/20 transition-colors text-muted-foreground px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">
+                            <span key={i} className="bg-accent/10 hover:bg-accent/20 transition-colors text-muted-foreground px-4 py-1.5 rounded-md text-sm font-medium cursor-pointer">
                                 #{tag}
                             </span>
                         ))}
@@ -272,7 +271,7 @@ const BlogPostPage = () => {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {relatedPosts.map((rp) => (
                                 <Link key={rp.id} to={`/blog/${rp.slug}`} className="group block">
-                                    <div className="aspect-video rounded-xl overflow-hidden mb-4 border border-border">
+                                    <div className="aspect-video rounded-lg overflow-hidden mb-4 border border-border">
                                         <img src={rp.featured_image || '/api/placeholder/400/225'} alt={rp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                     </div>
                                     <h4 className="font-heading font-medium group-hover:text-primary transition-colors line-clamp-2">{rp.title}</h4>
@@ -288,7 +287,7 @@ const BlogPostPage = () => {
                     {user ? (
                         <CommentForm blogId={post.id} onCommentAdded={() => blogAPI.getComments(post.id).then(res => setComments(res.data))} />
                     ) : (
-                        <div className="bg-accent/5 p-6 rounded-xl text-center mb-8">
+                        <div className="bg-accent/5 p-6 rounded-lg text-center mb-8">
                             <p className="text-muted-foreground mb-4">Please log in to join the discussion.</p>
                             <Button asChild variant="outline" size="sm">
                                 <Link to="/login">Sign In</Link>
@@ -346,10 +345,10 @@ const CommentForm = ({ blogId, onCommentAdded }) => {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Share your thoughts..."
-                className="w-full min-h-[120px] p-4 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
+                className="w-full min-h-[120px] p-4 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
             />
             <div className="flex justify-end">
-                <Button type="submit" disabled={submitting || !comment.trim()} className="rounded-full px-6">
+                <Button type="submit" disabled={submitting || !comment.trim()} className="rounded-md px-6">
                     {submitting ? 'Posting...' : 'Post Comment'}
                 </Button>
             </div>

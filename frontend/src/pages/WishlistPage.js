@@ -101,7 +101,7 @@ const WishlistPage = () => {
             {[...Array(4)].map((_, i) => <ProductCardSkeleton key={i} />)}
           </div>
         ) : items.length === 0 ? (
-          <div className="text-center py-20 bg-card rounded-2xl border border-border">
+          <div className="text-center py-20 bg-card rounded-lg border border-border">
             <Heart className="h-20 w-20 mx-auto mb-6 text-muted-foreground/30" />
             <p className="text-xl font-heading font-medium text-muted-foreground mb-2">Your wishlist is empty</p>
             <p className="text-sm text-muted-foreground mb-6">Save your favorite items to buy them later</p>

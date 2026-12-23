@@ -128,8 +128,8 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
   };
 
   const overlayClass = embedded
-    ? 'absolute inset-0 z-[80] flex items-center justify-center bg-royal-maroon/40 backdrop-blur-md px-4'
-    : 'fixed inset-0 z-[1000] flex items-center justify-center bg-royal-maroon/40 backdrop-blur-md px-4';
+    ? 'absolute inset-0 z-[80] flex items-center justify-center bg-royal-maroon/40 px-4'
+    : 'fixed inset-0 z-[1000] flex items-center justify-center bg-royal-maroon/40 px-4';
 
   const modal = (
     <div className={overlayClass} onClick={onClose}>
@@ -137,7 +137,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="bg-white border border-royal-maroon/10 rounded-2xl shadow-3xl max-w-lg w-full max-h-[calc(90vh-2rem)] overflow-hidden flex flex-col"
+        className="bg-white border border-royal-maroon/10 rounded-lg max-w-lg w-full max-h-[calc(90vh-2rem)] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -156,7 +156,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
 
         <div className="p-6 overflow-y-auto min-h-0 flex-1 space-y-6">
           {/* Destination Summary */}
-          <div className="bg-background rounded-xl p-4 border border-royal-maroon/5 flex items-center justify-between">
+          <div className="bg-background rounded-lg p-4 border border-royal-maroon/5 flex items-center justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-widest text-charcoal/40 mb-1">Destination</p>
               <p className="text-sm font-bold text-black">{destinationLabel}</p>
@@ -164,11 +164,11 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
             {checkingServiceability ? (
               <Loader2 className="w-5 h-5 text-royal-maroon animate-spin" />
             ) : serviceability?.serviceable ? (
-              <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full text-[10px] font-bold">
+              <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 px-2 py-1 rounded-sm text-[10px] font-bold">
                 <CheckCircle className="w-3 h-3" /> Serviceable
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-red-600 bg-red-50 px-2 py-1 rounded-full text-[10px] font-bold">
+              <div className="flex items-center gap-1.5 text-red-600 bg-red-50 px-2 py-1 rounded-sm text-[10px] font-bold">
                 <AlertTriangle className="w-3 h-3" /> Not Serviceable
               </div>
             )}
@@ -176,7 +176,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
 
           {/* Package Dimensions */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-charcoal/40">Package Details</h3>
+            <h3 className="font-body text-xs font-bold uppercase tracking-widest text-charcoal/40">Package Details</h3>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-charcoal/60">Actual Weight (kg)</label>
@@ -232,7 +232,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
 
           {/* Courier Selection */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-charcoal/40 flex items-center justify-between">
+            <h3 className="font-body text-xs font-bold uppercase tracking-widest text-charcoal/40 flex items-center justify-between">
               Available Couriers
               <button onClick={handleCheckServiceability} className="text-royal-maroon hover:underline flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer">
                 <Search className="w-3 h-3" /> Refresh
@@ -244,7 +244,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
                 couriers.map((c) => (
                   <label
                     key={c.courier_id}
-                    className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                    className={`flex items-center justify-between p-4 rounded-lg border-2 cursor-pointer transition-all ${
                       selectedCourier === c.courier_id
                         ? 'border-royal-maroon bg-royal-maroon/[0.03]'
                         : 'border-royal-maroon/5 hover:border-royal-maroon/20'
@@ -269,7 +269,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
                   </label>
                 ))
               ) : (
-                <div className="text-center py-8 border-2 border-dashed border-royal-maroon/10 rounded-xl">
+                <div className="text-center py-8 border-2 border-dashed border-royal-maroon/10 rounded-lg">
                   {checkingServiceability ? (
                     <p className="text-sm text-charcoal/40">Checking available services...</p>
                   ) : (
@@ -295,7 +295,7 @@ const ShiprocketShipmentModal = ({ order, onClose, onSuccess, embedded = false }
             Cancel
           </Button>
           <Button
-            className="flex-[2] bg-royal-maroon text-white hover:bg-royal-maroon/90 shadow-lg shadow-royal-maroon/20"
+            className="flex-[2] bg-royal-maroon text-white hover:bg-royal-maroon/90"
             disabled={loading || !selectedCourier || !serviceability?.serviceable}
             onClick={handleCreateShipment}
           >

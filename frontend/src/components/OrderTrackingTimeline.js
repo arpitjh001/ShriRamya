@@ -71,7 +71,7 @@ const OrderTrackingTimeline = ({ history = [], currentStatus = '' }) => {
               <div key={`${status}-${timestamp || index}`} className="relative pl-12 pb-8 last:pb-0">
                 <div
                   className={cn(
-                    'absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border bg-background shadow-sm transition-all',
+                    'absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border bg-background transition-all',
                     getStatusColor(status, isLatest),
                     isLatest ? 'scale-110 border-2' : 'border-muted'
                   )}

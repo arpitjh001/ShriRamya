@@ -36,7 +36,7 @@ import {
 } from 'lucide-react';
 
 const TIMEZONE = 'Asia/Kolkata';
-const COLORS = ['#7A2638', '#C7A15A', '#256F5B', '#2F5F98', '#8A4F2B', '#5B6472'];
+const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--chart-5))', 'hsl(var(--chart-6))'];
 
 const pad = (value) => String(value).padStart(2, '0');
 
@@ -272,7 +272,7 @@ const AdminAnalyticsPage = () => {
 
   return (
     <div className="admin-dashboard-shell min-h-screen pt-24 pb-12 font-body">
-      <section className="mb-6 border border-border bg-white p-5 shadow-luxury-sm">
+      <section className="mb-6 border border-border bg-white p-5">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <h1 className="font-heading text-3xl font-bold text-foreground">Analytics Dashboard</h1>
@@ -366,12 +366,12 @@ const AdminAnalyticsPage = () => {
             <ChartCard title="Revenue by Date" description="Paid revenue and order count" loading={loading} className="xl:col-span-2">
               <ResponsiveContainer width="100%" height={320}>
                 <LineChart data={revenueTrend}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--chart-grid))" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
+                  <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
                   <Tooltip formatter={(value, name) => [name === 'revenue' ? formatCurrency(value) : formatNumber(value), name]} />
-                  <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#7A2638" strokeWidth={3} dot={false} />
-                  <Line type="monotone" dataKey="orders" name="Orders" stroke="#256F5B" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="revenue" name="Revenue" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} />
+                  <Line type="monotone" dataKey="orders" name="Orders" stroke="hsl(var(--chart-3))" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -433,12 +433,12 @@ const AdminAnalyticsPage = () => {
             <ChartCard title="Daily Visitors" description="Unique visitors and page views" loading={loading}>
               <ResponsiveContainer width="100%" height={320}>
                 <LineChart data={visitorTrend}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--chart-grid))" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
+                  <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
                   <Tooltip formatter={(value) => formatNumber(value)} />
-                  <Line type="monotone" dataKey="visitors" name="Visitors" stroke="#7A2638" strokeWidth={3} dot={false} />
-                  <Line type="monotone" dataKey="pageViews" name="Page Views" stroke="#2F5F98" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="visitors" name="Visitors" stroke="hsl(var(--chart-1))" strokeWidth={3} dot={false} />
+                  <Line type="monotone" dataKey="pageViews" name="Page Views" stroke="hsl(var(--chart-4))" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -446,11 +446,11 @@ const AdminAnalyticsPage = () => {
             <ChartCard title="Traffic Sources" description="Direct, search, social, referral" loading={loading}>
               <ResponsiveContainer width="100%" height={320}>
                 <BarChart data={sources}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="source" tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--chart-grid))" vertical={false} />
+                  <XAxis dataKey="source" tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
+                  <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
                   <Tooltip formatter={(value) => formatNumber(value)} />
-                  <Bar dataKey="visitors" name="Visitors" fill="#7A2638" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="visitors" name="Visitors" fill="hsl(var(--chart-1))" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -494,11 +494,11 @@ const AdminAnalyticsPage = () => {
             <ChartCard title="Orders by Date" description="Paid orders per day" loading={loading}>
               <ResponsiveContainer width="100%" height={320}>
                 <BarChart data={revenueTrend}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#64748B" tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--chart-grid))" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
+                  <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--chart-axis))" tickLine={false} axisLine={false} />
                   <Tooltip formatter={(value) => formatNumber(value)} />
-                  <Bar dataKey="orders" name="Orders" fill="#256F5B" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="orders" name="Orders" fill="hsl(var(--chart-3))" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -595,7 +595,7 @@ const MetricCard = ({ title, value, type = 'number', icon: Icon, change, loading
   const positive = inverse ? numericChange < 0 : numericChange >= 0;
 
   return (
-    <Card className="border-border bg-white shadow-luxury-sm">
+    <Card className="border-border bg-white">
       <CardContent className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -621,7 +621,7 @@ const MetricCard = ({ title, value, type = 'number', icon: Icon, change, loading
 };
 
 const MiniMetric = ({ label, value, format = 'number', loading }) => (
-  <Card className="border-border bg-white shadow-luxury-sm">
+  <Card className="border-border bg-white">
     <CardContent className="p-5">
       <p className="text-sm font-medium text-muted-foreground">{label}</p>
       {loading ? (
@@ -634,7 +634,7 @@ const MiniMetric = ({ label, value, format = 'number', loading }) => (
 );
 
 const ChartCard = ({ title, description, loading, children, className }) => (
-  <Card className={cn('border-border bg-white shadow-luxury-sm', className)}>
+  <Card className={cn('border-border bg-white', className)}>
     <CardHeader className="border-b border-border bg-slate-50">
       <CardTitle className="font-heading text-xl text-foreground">{title}</CardTitle>
       {description && <CardDescription>{description}</CardDescription>}
@@ -646,7 +646,7 @@ const ChartCard = ({ title, description, loading, children, className }) => (
 );
 
 const DataTable = ({ title, columns, rows, loading, emptyIcon: EmptyIcon = Package }) => (
-  <Card className="border-border bg-white shadow-luxury-sm">
+  <Card className="border-border bg-white">
     <CardHeader className="border-b border-border bg-slate-50">
       <CardTitle className="font-heading text-xl text-foreground">{title}</CardTitle>
     </CardHeader>

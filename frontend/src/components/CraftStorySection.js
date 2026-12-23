@@ -47,7 +47,7 @@ const CraftStorySection = ({ product }) => {
             </div>
             {story && (
               <div className="space-y-3">
-                <p className="text-muted-foreground font-accent italic">
+                <p className="text-muted-foreground font-heading italic">
                   "{story.description}"
                 </p>
                 <p className="text-sm text-muted-foreground">

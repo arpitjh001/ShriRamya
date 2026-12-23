@@ -76,7 +76,7 @@ const AdminProtectedRoute = ({ children }) => {
     if (adminCheck === 'denied') {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-950 font-body px-4">
-                <div className="w-full max-w-md p-8 rounded-3xl border border-rose-500/20 bg-slate-900/40 shadow-rose-900/40 backdrop-blur-xl text-center space-y-6">
+                <div className="w-full max-w-md p-8 rounded-lg border border-rose-500/20 bg-slate-900/40 text-center space-y-6">
                     <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-rose-500/10 border border-rose-500/20 mb-2">
                         <span className="text-4xl">🚫</span>
                     </div>

@@ -94,23 +94,23 @@ const AllProductsPage = () => {
     };
 
     const inputStyle = {
-        padding: '0.6rem 1rem', borderRadius: 10,
-        border: '1px solid #e2e8f0', background: '#fff',
-        color: '#1e293b', fontSize: '0.9rem', outline: 'none',
+        padding: '0.6rem 1rem', borderRadius: 8,
+        border: '1px solid hsl(var(--border))', background: 'hsl(var(--card))',
+        color: 'hsl(var(--foreground))', fontSize: '0.9rem', outline: 'none',
         transition: 'border-color 0.2s',
     };
 
     return (
-        <div style={{ minHeight: '100vh', background: '#faf9f7', fontFamily: "'Inter', sans-serif" }}>
+        <div style={{ minHeight: '100vh', background: 'hsl(var(--background))', fontFamily: "'Inter', sans-serif" }}>
             {/* Hero Header */}
             <div style={{
-                background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%)',
-                padding: '3rem 2rem', color: '#fff', textAlign: 'center',
+                background: 'hsl(var(--primary))',
+                padding: '3rem 2rem', color: 'hsl(var(--primary-foreground))', textAlign: 'center',
             }}>
                 <h1 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: 8 }}>
                     Our Collection
                 </h1>
-                <p style={{ color: '#c4b5fd', fontSize: '1.05rem', maxWidth: 600, margin: '0 auto' }}>
+                <p style={{ color: 'hsl(var(--primary-foreground))', fontSize: '1.05rem', maxWidth: 600, margin: '0 auto' }}>
                     Discover handcrafted ethnic wear and home textiles — each piece a celebration of Indian artistry.
                 </p>
             </div>
@@ -121,8 +121,8 @@ const AllProductsPage = () => {
                 <div style={{
                     display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center',
                     marginBottom: '2rem', padding: '1rem 1.5rem',
-                    background: '#fff', borderRadius: 16,
-                    boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                    background: 'hsl(var(--card))', borderRadius: 8,
+                    border: '1px solid hsl(var(--border))',
                 }}>
                     {/* Search */}
                     <div style={{ flex: '1 1 250px' }}>
@@ -154,25 +154,23 @@ const AllProductsPage = () => {
                     </select>
 
                     {/* View Toggle */}
-                    <div style={{ display: 'flex', gap: 4, background: '#f1f5f9', borderRadius: 8, padding: 3 }}>
+                    <div style={{ display: 'flex', gap: 4, background: 'hsl(var(--muted))', borderRadius: 8, padding: 3 }}>
                         <button onClick={() => setView('grid')}
                             style={{
-                                padding: '6px 12px', borderRadius: 6, border: 'none', cursor: 'pointer',
-                                background: view === 'grid' ? '#fff' : 'transparent', color: '#1e293b',
+                                padding: '6px 12px', borderRadius: 4, border: 'none', cursor: 'pointer',
+                                background: view === 'grid' ? 'hsl(var(--card))' : 'transparent', color: 'hsl(var(--foreground))',
                                 fontWeight: view === 'grid' ? 600 : 400, fontSize: '0.85rem',
-                                boxShadow: view === 'grid' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-                            }}>▦ Grid</button>
+                                }}>▦ Grid</button>
                         <button onClick={() => setView('list')}
                             style={{
-                                padding: '6px 12px', borderRadius: 6, border: 'none', cursor: 'pointer',
-                                background: view === 'list' ? '#fff' : 'transparent', color: '#1e293b',
+                                padding: '6px 12px', borderRadius: 4, border: 'none', cursor: 'pointer',
+                                background: view === 'list' ? 'hsl(var(--card))' : 'transparent', color: 'hsl(var(--foreground))',
                                 fontWeight: view === 'list' ? 600 : 400, fontSize: '0.85rem',
-                                boxShadow: view === 'list' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-                            }}>☰ List</button>
+                                }}>☰ List</button>
                     </div>
 
                     {/* Count */}
-                    <span style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 500 }}>
+                    <span style={{ color: 'hsl(var(--muted-foreground))', fontSize: '0.85rem', fontWeight: 500 }}>
                         {filtered.length} product{filtered.length !== 1 ? 's' : ''}
                     </span>
                 </div>
@@ -182,13 +180,13 @@ const AllProductsPage = () => {
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
                         {[...Array(3)].map((_, i) => (
                             <div key={i} style={{
-                                background: '#fff', borderRadius: 16, overflow: 'hidden',
-                                boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                                background: 'hsl(var(--card))', borderRadius: 8, overflow: 'hidden',
+                                border: '1px solid hsl(var(--border))',
                             }}>
-                                <div style={{ height: 280, background: '#f1f5f9', animation: 'pulse 1.5s infinite' }} />
+                                <div style={{ height: 280, background: 'hsl(var(--muted))', animation: 'pulse 1.5s infinite' }} />
                                 <div style={{ padding: '1.25rem' }}>
-                                    <div style={{ height: 16, background: '#f1f5f9', borderRadius: 8, marginBottom: 8, width: '70%' }} />
-                                    <div style={{ height: 14, background: '#f1f5f9', borderRadius: 8, width: '40%' }} />
+                                    <div style={{ height: 16, background: 'hsl(var(--muted))', borderRadius: 8, marginBottom: 8, width: '70%' }} />
+                                    <div style={{ height: 14, background: 'hsl(var(--muted))', borderRadius: 8, width: '40%' }} />
                                 </div>
                             </div>
                         ))}
@@ -206,14 +204,14 @@ const AllProductsPage = () => {
                             return (
                                 <Link to={`/products/${product.id}`} key={product.id} style={{ textDecoration: 'none', color: 'inherit' }}>
                                     <div style={{
-                                        background: '#fff', borderRadius: 16, overflow: 'hidden',
-                                        boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
-                                        transition: 'transform 0.25s, box-shadow 0.25s', cursor: 'pointer',
+                                        background: 'hsl(var(--card))', borderRadius: 8, overflow: 'hidden',
+                                        border: '1px solid hsl(var(--border))',
+                                        transition: 'transform 0.25s', cursor: 'pointer',
                                     }}
-                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.12)'; }}
-                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 1px 4px rgba(0,0,0,0.06)'; }}>
+                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; }}>
                                         {/* Image */}
-                                        <div style={{ height: 300, background: '#f8f7f5', position: 'relative', overflow: 'hidden' }}>
+                                        <div style={{ height: 300, background: 'hsl(var(--muted))', position: 'relative', overflow: 'hidden' }}>
                                             {imgUrl ? (
                                                 <img src={imgUrl} alt={product.name}
                                                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s' }}
@@ -221,19 +219,19 @@ const AllProductsPage = () => {
                                                     onMouseEnter={e => e.target.style.transform = 'scale(1.05)'}
                                                     onMouseLeave={e => e.target.style.transform = 'scale(1)'} />
                                             ) : (
-                                                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cbd5e1', fontSize: '3rem' }}></div>
+                                                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '3rem' }}></div>
                                             )}
                                             {hasSale && discount > 0 && (
                                                 <span style={{
                                                     position: 'absolute', top: 12, right: 12, padding: '4px 10px',
-                                                    borderRadius: 20, background: '#dc2626', color: '#fff',
+                                                    borderRadius: 2, background: 'hsl(var(--destructive))', color: 'hsl(var(--primary-foreground))',
                                                     fontSize: '0.75rem', fontWeight: 700,
                                                 }}>{discount}% OFF</span>
                                             )}
                                             {product.status === 'draft' && (
                                                 <span style={{
                                                     position: 'absolute', top: 12, left: 12, padding: '4px 10px',
-                                                    borderRadius: 20, background: '#f59e0b', color: '#fff',
+                                                    borderRadius: 2, background: 'hsl(var(--warning))', color: 'hsl(var(--primary-foreground))',
                                                     fontSize: '0.75rem', fontWeight: 700,
                                                 }}>Draft</span>
                                             )}
@@ -245,26 +243,26 @@ const AllProductsPage = () => {
                                             <div style={{ marginBottom: 8 }}>
                                                 {(product.categories || []).slice(0, 2).map((c, i) => (
                                                     <span key={i} style={{
-                                                        display: 'inline-block', padding: '2px 8px', borderRadius: 12,
-                                                        background: '#ede9fe', color: '#7c3aed', fontSize: '0.7rem',
+                                                        display: 'inline-block', padding: '2px 8px', borderRadius: 8,
+                                                        background: 'hsl(var(--accent) / 0.2)', color: 'hsl(var(--primary))', fontSize: '0.7rem',
                                                         fontWeight: 600, marginRight: 4, textTransform: 'uppercase', letterSpacing: '0.5px',
                                                     }}>{typeof c === 'string' ? c : c.name}</span>
                                                 ))}
                                                 {!product.categories?.length && product.category && (
                                                     <span style={{
-                                                        display: 'inline-block', padding: '2px 8px', borderRadius: 12,
-                                                        background: '#ede9fe', color: '#7c3aed', fontSize: '0.7rem',
+                                                        display: 'inline-block', padding: '2px 8px', borderRadius: 8,
+                                                        background: 'hsl(var(--accent) / 0.2)', color: 'hsl(var(--primary))', fontSize: '0.7rem',
                                                         fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px',
                                                     }}>{product.category}</span>
                                                 )}
                                             </div>
 
-                                            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#1e293b', marginBottom: 4, lineHeight: 1.3 }}>
+                                            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'hsl(var(--foreground))', marginBottom: 4, lineHeight: 1.3 }}>
                                                 {product.name}
                                             </h3>
 
                                             {product.fabric && (
-                                                <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: 8 }}>
+                                                <p style={{ fontSize: '0.8rem', color: 'hsl(var(--muted-foreground))', marginBottom: 8 }}>
                                                     {product.fabric}
                                                 </p>
                                             )}
@@ -273,15 +271,15 @@ const AllProductsPage = () => {
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                                 {hasSale ? (
                                                     <>
-                                                        <span style={{ fontSize: '1.15rem', fontWeight: 700, color: '#dc2626' }}>
+                                                        <span style={{ fontSize: '1.15rem', fontWeight: 700, color: 'hsl(var(--destructive))' }}>
                                                             {formatPrice(product.sale_price)}
                                                         </span>
-                                                        <span style={{ fontSize: '0.85rem', color: '#94a3b8', textDecoration: 'line-through' }}>
+                                                        <span style={{ fontSize: '0.85rem', color: 'hsl(var(--muted-foreground))', textDecoration: 'line-through' }}>
                                                             {formatPrice(product.price || product.regular_price)}
                                                         </span>
                                                     </>
                                                 ) : (
-                                                    <span style={{ fontSize: '1.15rem', fontWeight: 700, color: '#1e293b' }}>
+                                                    <span style={{ fontSize: '1.15rem', fontWeight: 700, color: 'hsl(var(--foreground))' }}>
                                                         {formatPrice(product.price || product.regular_price || 0)}
                                                     </span>
                                                 )}
@@ -292,19 +290,19 @@ const AllProductsPage = () => {
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                                                     <span style={{
                                                         fontSize: '0.75rem',
-                                                        color: product.stock_quantity > 0 ? '#16a34a' : '#dc2626',
+                                                        color: product.stock_quantity > 0 ? 'hsl(var(--success))' : 'hsl(var(--destructive))',
                                                         fontWeight: 500,
                                                         padding: '2px 8px',
-                                                        borderRadius: 12,
-                                                        background: product.stock_quantity > 0 ? '#dcfce7' : '#fee2e2',
+                                                        borderRadius: 8,
+                                                        background: product.stock_quantity > 0 ? 'hsl(var(--success) / 0.12)' : 'hsl(var(--destructive) / 0.12)',
                                                     }}>
                                                         {product.stock_quantity > 0 ? `${product.stock_quantity} in stock` : 'Sold Out'}
                                                     </span>
                                                     {product.variants && product.variants.length > 1 && (
                                                         <span style={{
                                                             fontSize: '0.7rem',
-                                                            color: '#64748b',
-                                                            background: '#f1f5f9',
+                                                            color: 'hsl(var(--muted-foreground))',
+                                                            background: 'hsl(var(--muted))',
                                                             padding: '2px 6px',
                                                             borderRadius: 8,
                                                         }}>
@@ -327,8 +325,8 @@ const AllProductsPage = () => {
                         {/* Header */}
                         <div style={{
                             display: 'grid', gridTemplateColumns: '80px 2fr 1fr 1fr 1fr 80px',
-                            gap: 16, padding: '0.75rem 1.5rem', background: '#f1f5f9', borderRadius: 12,
-                            fontSize: '0.8rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px',
+                            gap: 16, padding: '0.75rem 1.5rem', background: 'hsl(var(--muted))', borderRadius: 8,
+                            fontSize: '0.8rem', fontWeight: 600, color: 'hsl(var(--muted-foreground))', textTransform: 'uppercase', letterSpacing: '0.5px',
                         }}>
                             <span>Image</span>
                             <span>Product</span>
@@ -346,42 +344,40 @@ const AllProductsPage = () => {
                                 <Link to={`/products/${product.id}`} key={product.id} style={{ textDecoration: 'none', color: 'inherit' }}>
                                     <div style={{
                                         display: 'grid', gridTemplateColumns: '80px 2fr 1fr 1fr 1fr 80px',
-                                        gap: 16, padding: '1rem 1.5rem', background: '#fff', borderRadius: 12,
-                                        boxShadow: '0 1px 3px rgba(0,0,0,0.04)', alignItems: 'center',
-                                        transition: 'box-shadow 0.2s', cursor: 'pointer',
-                                    }}
-                                        onMouseEnter={e => e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)'}
-                                        onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)'}>
+                                        gap: 16, padding: '1rem 1.5rem', background: 'hsl(var(--card))', borderRadius: 8,
+                                        border: '1px solid hsl(var(--border))', alignItems: 'center',
+                                        cursor: 'pointer',
+                                    }}>
                                         {/* Image */}
-                                        <div style={{ width: 64, height: 64, borderRadius: 10, overflow: 'hidden', background: '#f8f7f5', flexShrink: 0 }}>
+                                        <div style={{ width: 64, height: 64, borderRadius: 8, overflow: 'hidden', background: 'hsl(var(--muted))', flexShrink: 0 }}>
                                             {imgUrl ? (
                                                 <img src={imgUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                     onError={e => { e.target.style.display = 'none'; }} />
-                                            ) : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cbd5e1' }}></div>}
+                                            ) : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'hsl(var(--muted-foreground))' }}></div>}
                                         </div>
 
                                         {/* Name & Details */}
                                         <div>
-                                            <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#1e293b', marginBottom: 2 }}>{product.name}</h3>
-                                            {product.fabric && <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>{product.fabric}</span>}
-                                            {product.sku && <span style={{ fontSize: '0.75rem', color: '#cbd5e1', marginLeft: 8 }}>SKU: {product.sku}</span>}
+                                            <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'hsl(var(--foreground))', marginBottom: 2 }}>{product.name}</h3>
+                                            {product.fabric && <span style={{ fontSize: '0.8rem', color: 'hsl(var(--muted-foreground))' }}>{product.fabric}</span>}
+                                            {product.sku && <span style={{ fontSize: '0.75rem', color: 'hsl(var(--muted-foreground))', marginLeft: 8 }}>SKU: {product.sku}</span>}
                                         </div>
 
                                         {/* Category */}
                                         <div>
-                                            <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{getProductCategory(product)}</span>
+                                            <span style={{ fontSize: '0.85rem', color: 'hsl(var(--muted-foreground))' }}>{getProductCategory(product)}</span>
                                         </div>
 
                                         {/* Price */}
                                         <div>
                                             {hasSale ? (
                                                 <div>
-                                                    <span style={{ fontWeight: 700, color: '#dc2626', fontSize: '0.95rem' }}>{formatPrice(product.sale_price)}</span>
+                                                    <span style={{ fontWeight: 700, color: 'hsl(var(--destructive))', fontSize: '0.95rem' }}>{formatPrice(product.sale_price)}</span>
                                                     <br />
-                                                    <span style={{ fontSize: '0.8rem', color: '#94a3b8', textDecoration: 'line-through' }}>{formatPrice(product.price || product.regular_price)}</span>
+                                                    <span style={{ fontSize: '0.8rem', color: 'hsl(var(--muted-foreground))', textDecoration: 'line-through' }}>{formatPrice(product.price || product.regular_price)}</span>
                                                 </div>
                                             ) : (
-                                                <span style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.95rem' }}>{formatPrice(product.price || product.regular_price || 0)}</span>
+                                                <span style={{ fontWeight: 700, color: 'hsl(var(--foreground))', fontSize: '0.95rem' }}>{formatPrice(product.price || product.regular_price || 0)}</span>
                                             )}
                                         </div>
 
@@ -390,17 +386,17 @@ const AllProductsPage = () => {
                                             {product.stock_quantity !== undefined ? (
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
                                                     <span style={{
-                                                        padding: '3px 10px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 500,
-                                                        background: product.stock_quantity > 0 ? '#dcfce7' : '#fee2e2',
-                                                        color: product.stock_quantity > 0 ? '#16a34a' : '#dc2626',
+                                                        padding: '3px 10px', borderRadius: 2, fontSize: '0.8rem', fontWeight: 500,
+                                                        background: product.stock_quantity > 0 ? 'hsl(var(--success) / 0.12)' : 'hsl(var(--destructive) / 0.12)',
+                                                        color: product.stock_quantity > 0 ? 'hsl(var(--success))' : 'hsl(var(--destructive))',
                                                     }}>
                                                         {product.stock_quantity > 0 ? `${product.stock_quantity} in stock` : 'Sold Out'}
                                                     </span>
                                                     {product.variants && product.variants.length > 1 && (
                                                         <span style={{
                                                             fontSize: '0.7rem',
-                                                            color: '#64748b',
-                                                            background: '#f1f5f9',
+                                                            color: 'hsl(var(--muted-foreground))',
+                                                            background: 'hsl(var(--muted))',
                                                             padding: '2px 6px',
                                                             borderRadius: 8,
                                                         }}>
@@ -408,14 +404,14 @@ const AllProductsPage = () => {
                                                         </span>
                                                     )}
                                                 </div>
-                                            ) : <span style={{ color: '#cbd5e1' }}>—</span>}
+                                            ) : <span style={{ color: 'hsl(var(--muted-foreground))' }}>—</span>}
                                         </div>
 
                                         {/* Status */}
                                         <div>
                                             <span style={{
                                                 width: 8, height: 8, borderRadius: '50%', display: 'inline-block', marginRight: 6,
-                                                background: (product.status === 'publish' || !product.status) ? '#16a34a' : '#f59e0b',
+                                                background: (product.status === 'publish' || !product.status) ? 'hsl(var(--success))' : 'hsl(var(--warning))',
                                             }} />
                                         </div>
                                     </div>
@@ -428,16 +424,16 @@ const AllProductsPage = () => {
                 {/* Empty State */}
                 {!loading && filtered.length === 0 && (
                     <div style={{
-                        textAlign: 'center', padding: '4rem 2rem', background: '#fff',
-                        borderRadius: 16, boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                        textAlign: 'center', padding: '4rem 2rem', background: 'hsl(var(--card))',
+                        borderRadius: 8, border: '1px solid hsl(var(--border))',
                     }}>
                         <div style={{ fontSize: '3rem', marginBottom: 16 }}>🛍️</div>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: '#1e293b', marginBottom: 8 }}>No products found</h3>
-                        <p style={{ color: '#94a3b8', marginBottom: 24 }}>Try adjusting your filters or search query.</p>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'hsl(var(--foreground))', marginBottom: 8 }}>No products found</h3>
+                        <p style={{ color: 'hsl(var(--muted-foreground))', marginBottom: 24 }}>Try adjusting your filters or search query.</p>
                         <button onClick={() => { setSearchQuery(''); setFilterCategory(''); setPriceRange([0, 100000]); }}
                             style={{
-                                padding: '0.6rem 1.5rem', borderRadius: 10, border: 'none', cursor: 'pointer',
-                                background: 'linear-gradient(135deg, #667eea, #764ba2)', color: '#fff', fontWeight: 600,
+                                padding: '0.6rem 1.5rem', borderRadius: 8, border: 'none', cursor: 'pointer',
+                                background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', fontWeight: 600,
                             }}>Clear Filters</button>
                     </div>
                 )}

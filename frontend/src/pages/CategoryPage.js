@@ -167,43 +167,43 @@ const CategoryPage = () => {
     }, [page, fetchCategoryData]);
 
     if (loading && page === 1) return (
-        <div className="flex items-center justify-center min-h-screen bg-[#FAF9F6]">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#181C14]"></div>
+        <div className="flex items-center justify-center min-h-screen bg-background">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
         </div>
     );
 
-    if (error) return <div className="text-center py-20 text-red-500 bg-[#FAF9F6] min-h-screen">{error}</div>;
-    if (!category) return <div className="text-center py-20 bg-[#FAF9F6] min-h-screen">Category not found</div>;
+    if (error) return <div className="text-center py-20 text-red-500 bg-background min-h-screen">{error}</div>;
+    if (!category) return <div className="text-center py-20 bg-background min-h-screen">Category not found</div>;
 
     return (
-        <div className="bg-[#FAF9F6] min-h-screen">
+        <div className="bg-background min-h-screen">
             {category.image ? (
-                <div className="w-full h-64 md:h-96 relative bg-[#3C3D37] flex items-center justify-center">
+                <div className="w-full h-64 md:h-96 relative bg-charcoal flex items-center justify-center">
                     <img src={category.image} alt={category.name} className="absolute inset-0 w-full h-full object-cover opacity-60" />
                     <div className="relative z-10 text-center text-white p-4">
-                        <h1 className="text-4xl md:text-5xl font-['Playfair_Display'] capitalize">{category.name}</h1>
+                        <h1 className="text-4xl md:text-5xl font-heading capitalize">{category.name}</h1>
                         {category.description && <p className="mt-4 max-w-2xl mx-auto">{category.description}</p>}
                     </div>
                 </div>
             ) : (
-                <div className="w-full bg-[#ECDFCC] py-16 px-4 text-center">
-                    <h1 className="text-4xl md:text-5xl font-['Playfair_Display'] text-[#181C14] capitalize">{category.name}</h1>
-                    {category.description && <p className="mt-4 text-[#3C3D37] max-w-2xl mx-auto">{category.description}</p>}
+                <div className="w-full bg-muted py-16 px-4 text-center">
+                    <h1 className="text-4xl md:text-5xl font-heading text-foreground capitalize">{category.name}</h1>
+                    {category.description && <p className="mt-4 text-foreground/80 max-w-2xl mx-auto">{category.description}</p>}
                 </div>
             )}
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className="sticky top-[101px] md:top-[85px] z-30 bg-[#FAF9F6]/95 backdrop-blur-sm flex flex-col md:flex-row justify-between items-center mb-8 border-b pb-4 pt-2 border-[#697565]/30 transition-all duration-300">
+                <div className="sticky top-[calc(var(--promo-bar-height,0px)+69px)] md:top-[calc(var(--promo-bar-height,0px)+81px)] z-30 bg-background flex flex-col md:flex-row justify-between items-center mb-8 border-b pb-4 pt-2 border-border transition-all duration-300">
                     <div className="flex items-center gap-3">
-                        <h2 className="text-2xl font-semibold text-[#181C14]">Products</h2>
-                        <span className="text-sm text-[#697565]">({products.length} loaded)</span>
+                        <h2 className="text-2xl font-semibold text-foreground">Products</h2>
+                        <span className="text-sm text-muted-foreground">({products.length} loaded)</span>
                     </div>
                     <div className="mt-4 md:mt-0 flex items-center gap-3">
                         {availableFabrics.length > 0 && (
                             <select
                                 value={fabricFilter}
                                 onChange={(e) => setFabricFilter(e.target.value)}
-                                className="bg-white border text-sm rounded-md px-3 py-2 text-[#3C3D37] focus:outline-none focus:ring-1 focus:ring-[#3C3D37]"
+                                className="bg-card border border-input text-sm rounded-md px-3 py-2 text-foreground/80 focus:outline-none focus:ring-1 focus:ring-ring"
                             >
                                 <option value="">All Fabrics</option>
                                 {availableFabrics.map((fabric) => (
@@ -216,7 +216,7 @@ const CategoryPage = () => {
                         <select
                             value={sortOption}
                             onChange={(e) => setSortOption(e.target.value)}
-                            className="bg-white border text-sm rounded-md px-3 py-2 text-[#3C3D37] focus:outline-none focus:ring-1 focus:ring-[#3C3D37]"
+                            className="bg-card border border-input text-sm rounded-md px-3 py-2 text-foreground/80 focus:outline-none focus:ring-1 focus:ring-ring"
                         >
                             <option value="newest">Newest Additions</option>
                             <option value="price_low">Price: Low to High</option>
@@ -227,9 +227,9 @@ const CategoryPage = () => {
                 </div>
 
                 {products.length === 0 && !loading ? (
-                    <div className="text-center py-16 text-[#697565]">
+                    <div className="text-center py-16 text-muted-foreground">
                         <p>No products found in this category.</p>
-                        <Link to="/" className="inline-block mt-4 px-6 py-2 bg-[#181C14] text-white rounded-md hover:bg-[#3C3D37]">
+                        <Link to="/" className="inline-block mt-4 px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
                             Continue Shopping
                         </Link>
                     </div>
@@ -252,7 +252,7 @@ const CategoryPage = () => {
                         )}
                         
                         {!hasMore && products.length > 0 && (
-                            <p className="text-center text-[#697565] mt-12 italic">You've reached the end of the collection.</p>
+                            <p className="text-center text-muted-foreground mt-12 italic">You've reached the end of the collection.</p>
                         )}
                     </>
                 )}

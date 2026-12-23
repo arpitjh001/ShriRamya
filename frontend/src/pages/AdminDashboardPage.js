@@ -576,19 +576,12 @@ const AdminDashboardPage = () => {
         setLoading(false);
     };
 
-    const STATUS_COLORS = {
-        pending: '#f59e0b', processing: '#3b82f6', completed: '#10b981',
-        cancelled: '#ef4444', refunded: '#8b5cf6', failed: '#dc2626',
-        'on-hold': '#6b7280',
-    };
-
     // ---- RENDER ----
 
     // Access Gate: checking
     if (adminCheck === 'checking') {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-950 font-body relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(153,27,27,0.05)_0%,transparent_100%)]" />
                 <div className="text-center relative z-10">
                     <div className="animate-pulse mb-6 relative">
                         <div className="h-16 w-16 bg-royal-maroon/20 rounded-full blur-xl absolute -inset-2" />
@@ -604,9 +597,7 @@ const AdminDashboardPage = () => {
     if (adminCheck === 'login') {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-950 font-body p-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(153,27,27,0.08)_0%,transparent_50%)]" />
-                <div className="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-10 w-full max-w-md text-center shadow-luxury relative z-10 overflow-hidden">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-royal-maroon/50 to-transparent" />
+                <div className="bg-slate-900/40 border border-white/10 rounded-lg p-10 w-full max-w-md text-center relative z-10 overflow-hidden">
                     
                     <div className="mb-8">
                         <div className="h-20 w-20 bg-royal-maroon/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-royal-maroon/20">
@@ -624,7 +615,7 @@ const AdminDashboardPage = () => {
                                 required
                                 value={loginForm.email}
                                 onChange={e => setLoginForm({ ...loginForm, email: e.target.value })}
-                                className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white text-sm focus:ring-2 focus:ring-royal-maroon/20 outline-none transition-all placeholder:text-slate-600 font-medium" 
+                                className="w-full bg-white/5 border border-white/10 rounded-lg py-4 px-6 text-white text-sm focus:ring-2 focus:ring-royal-maroon/20 outline-none transition-all placeholder:text-slate-600 font-medium" 
                             />
                         </div>
                         <div className="relative">
@@ -634,12 +625,12 @@ const AdminDashboardPage = () => {
                                 required
                                 value={loginForm.password}
                                 onChange={e => setLoginForm({ ...loginForm, password: e.target.value })}
-                                className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white text-sm focus:ring-2 focus:ring-royal-maroon/20 outline-none transition-all placeholder:text-slate-600 font-medium" 
+                                className="w-full bg-white/5 border border-white/10 rounded-lg py-4 px-6 text-white text-sm focus:ring-2 focus:ring-royal-maroon/20 outline-none transition-all placeholder:text-slate-600 font-medium" 
                             />
                         </div>
                         
                         {loginError && (
-                            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-bold uppercase tracking-tighter">
+                            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-bold uppercase tracking-tighter">
                                 {loginError}
                             </div>
                         )}
@@ -647,7 +638,7 @@ const AdminDashboardPage = () => {
                         <button 
                             type="submit" 
                             disabled={loginLoading} 
-                            className="w-full py-4 bg-royal-maroon hover:bg-royal-maroon/90 text-white font-bold uppercase tracking-[0.2em] text-xs rounded-2xl shadow-luxury transition-all disabled:opacity-50"
+                            className="w-full py-4 bg-royal-maroon hover:bg-royal-maroon/90 text-white font-bold uppercase tracking-[0.2em] text-xs rounded-lg transition-all disabled:opacity-50"
                         >
                             {loginLoading ? 'Decrypting Access...' : 'Authenticate Access'}
                         </button>
@@ -668,8 +659,7 @@ const AdminDashboardPage = () => {
     if (adminCheck === 'denied') {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-950 font-body p-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(244,63,94,0.05)_0%,transparent_50%)]" />
-                <div className="bg-slate-900/40 backdrop-blur-xl border border-rose-500/20 rounded-[2.5rem] p-10 w-full max-w-md text-center shadow-luxury relative z-10 overflow-hidden">
+                <div className="bg-slate-900/40 border border-rose-500/20 rounded-lg p-10 w-full max-w-md text-center relative z-10 overflow-hidden">
                     <div className="mb-8">
                         <div className="h-20 w-20 bg-rose-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-rose-500/20">
                             <span className="text-3xl">🚫</span>
@@ -684,7 +674,7 @@ const AdminDashboardPage = () => {
 
                     <button 
                         onClick={() => navigate('/')} 
-                        className="w-full py-4 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-[0.2em] text-xs rounded-2xl border border-white/10 transition-all"
+                        className="w-full py-4 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-[0.2em] text-xs rounded-lg border border-white/10 transition-all"
                     >
                         ← Return to Gallery
                     </button>
@@ -698,14 +688,14 @@ const AdminDashboardPage = () => {
             <div className="max-w-[1600px] mx-auto p-4 md:p-8">
                 {/* Refined Navigation Grid */}
                 <div className="mb-10 flex overflow-x-auto pb-6 scrollbar-hide">
-                    <div className="admin-dashboard-nav flex p-1.5 rounded-[1.5rem]">
+                    <div className="admin-dashboard-nav flex p-1.5 rounded-lg">
                         {TABS.map(tab => (
                             <button 
                                 key={tab} 
                                 onClick={() => setActiveTab(tab)} 
-                                className={`px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300 relative ${
+                                className={`px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all duration-300 relative ${
                                     activeTab === tab 
-                                        ? 'bg-royal-maroon text-white shadow-luxury scale-105 z-10' 
+                                        ? 'bg-royal-maroon text-white scale-105 z-10' 
                                         : 'text-slate-500 hover:text-slate-300'
                                 }`}
                             >
@@ -713,7 +703,7 @@ const AdminDashboardPage = () => {
                                 {activeTab === tab && (
                                     <motion.div 
                                         layoutId="tab-glow" 
-                                        className="absolute inset-0 bg-white/5 rounded-xl -z-10" 
+                                        className="absolute inset-0 bg-white/5 rounded-lg -z-10" 
                                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                     />
                                 )}

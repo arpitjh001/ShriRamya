@@ -231,12 +231,12 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
                         <img
                           src={previewUrl}
                           alt="Preview"
-                          className="max-h-96 mx-auto rounded-lg shadow-luxury"
+                          className="max-h-96 mx-auto rounded-lg"
                         />
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="absolute top-2 right-2 bg-background/80 backdrop-blur"
+                          className="absolute top-2 right-2 bg-background/80"
                           onClick={(e) => {
                             e.stopPropagation();
                             setSelectedImage(null);
@@ -297,7 +297,7 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
                     ref={videoRef}
                     autoPlay
                     playsInline
-                    className="w-full rounded-lg shadow-luxury"
+                    className="w-full rounded-lg"
                   />
                   <canvas ref={canvasRef} className="hidden" />
                   <div className="flex gap-4">
@@ -347,7 +347,7 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
               
               <div className="space-y-2">
                 <p className="text-xl font-heading font-medium">Crafting Your Look...</p>
-                <p className="text-sm text-muted-foreground font-accent italic">
+                <p className="text-sm text-muted-foreground font-heading italic">
                   Our AI is weaving the perfect fit for you
                 </p>
               </div>
@@ -355,7 +355,7 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
               <div className="max-w-md mx-auto">
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-primary via-secondary to-accent"
+                    className="h-full bg-primary"
                     initial={{ width: 0 }}
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.5 }}
@@ -398,12 +398,12 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
                   <img
                     src={resultUrl}
                     alt="Try-on result"
-                    className="w-full rounded-lg shadow-luxury-lg"
+                    className="w-full rounded-lg"
                   />
                 </div>
               ) : (
                 /* Before/After Slider */
-                <div className="relative overflow-hidden rounded-lg shadow-luxury-lg">
+                <div className="relative overflow-hidden rounded-lg">
                   <div className="relative aspect-[3/4]">
                     {/* Before Image */}
                     <img
@@ -426,7 +426,7 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
 
                     {/* Slider */}
                     <div
-                      className="absolute inset-y-0 w-1 bg-white shadow-lg cursor-ew-resize"
+                      className="absolute inset-y-0 w-1 bg-white cursor-ew-resize"
                       style={{ left: `${sliderPosition}%` }}
                       onMouseDown={(e) => {
                         const startX = e.clientX;
@@ -447,7 +447,7 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
                         document.addEventListener('mouseup', handleMouseUp);
                       }}
                     >
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-2 shadow-lg">
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-2">
                         <div className="flex gap-1">
                           <ArrowLeft className="h-3 w-3" />
                           <ArrowRight className="h-3 w-3" />
@@ -456,10 +456,10 @@ const TryOnModal = ({ open, onOpenChange, product }) => {
                     </div>
 
                     {/* Labels */}
-                    <div className="absolute top-4 left-4 bg-black/50 backdrop-blur px-3 py-1 rounded text-white text-sm">
+                    <div className="absolute top-4 left-4 bg-black/50 px-3 py-1 rounded text-white text-sm">
                       Before
                     </div>
-                    <div className="absolute top-4 right-4 bg-black/50 backdrop-blur px-3 py-1 rounded text-white text-sm">
+                    <div className="absolute top-4 right-4 bg-black/50 px-3 py-1 rounded text-white text-sm">
                       After
                     </div>
                   </div>

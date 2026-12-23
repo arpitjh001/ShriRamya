@@ -142,7 +142,7 @@ const AccountPage = () => {
         </div>
 
         <Tabs defaultValue="orders" className="w-full">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
+          <TabsList className="bg-muted/50 p-1 rounded-lg">
             <TabsTrigger data-testid="orders-tab" value="orders" className="rounded-lg"><Package className="h-4 w-4 mr-2" /> Orders</TabsTrigger>
             <TabsTrigger data-testid="wishlist-tab" value="wishlist" className="rounded-lg"><Heart className="h-4 w-4 mr-2" /> Wishlist ({wishlist.length})</TabsTrigger>
             <TabsTrigger data-testid="profile-tab" value="profile" className="rounded-lg"><UserIcon className="h-4 w-4 mr-2" /> Profile</TabsTrigger>
@@ -151,9 +151,9 @@ const AccountPage = () => {
           {/* Orders Tab */}
           <TabsContent value="orders" className="mt-6">
             {loading ? (
-              <div className="space-y-3">{[...Array(3)].map((_, i) => <div key={i} className="h-24 bg-muted/50 animate-pulse rounded-xl" />)}</div>
+              <div className="space-y-3">{[...Array(3)].map((_, i) => <div key={i} className="h-24 bg-muted/50 animate-pulse rounded-lg" />)}</div>
             ) : orders.length === 0 ? (
-              <div data-testid="no-orders" className="text-center py-16 bg-card rounded-2xl border border-border">
+              <div data-testid="no-orders" className="text-center py-16 bg-card rounded-lg border border-border">
                 <ShoppingBag className="h-16 w-16 mx-auto mb-4 text-muted-foreground/50" />
                 <p className="text-lg font-medium text-muted-foreground mb-2">No orders yet</p>
                 <p className="text-sm text-muted-foreground mb-6">Start shopping to see your orders here</p>
@@ -162,7 +162,7 @@ const AccountPage = () => {
             ) : (
               <div className="space-y-4" data-testid="orders-list">
                 {orders.map(order => (
-                  <div key={order.orderId} data-testid={`order-${order.orderId}`} className="bg-card border border-border rounded-xl overflow-hidden transition-shadow hover:shadow-md">
+                  <div key={order.orderId} data-testid={`order-${order.orderId}`} className="bg-card border border-border rounded-lg overflow-hidden transition-shadow">
                     <div className="p-5 cursor-pointer" onClick={() => setExpandedOrder(expandedOrder === order.orderId ? null : order.orderId)}>
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
@@ -174,7 +174,7 @@ const AccountPage = () => {
                           </p>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[order.status] || 'bg-gray-100 text-gray-700'}`}>
+                          <span className={`px-3 py-1 rounded-sm text-xs font-medium ${STATUS_COLORS[order.status] || 'bg-gray-100 text-gray-700'}`}>
                             {order.status?.charAt(0).toUpperCase() + order.status?.slice(1)}
                           </span>
                           <span className="text-lg font-semibold">Rs.{(order.total || 0).toLocaleString()}</span>
@@ -200,7 +200,7 @@ const AccountPage = () => {
                         {/* Order Tracking Timeline */}
                         {order.statusHistory?.length > 0 && (
                           <div data-testid={`order-tracking-${order.orderId}`} className="mb-4 p-4 bg-muted/20 rounded-lg">
-                            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Order Tracking</h4>
+                            <h4 className="font-body text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Order Tracking</h4>
                             <div className="space-y-3">
                               {order.statusHistory.map((step, i) => (
                                 <div key={i} className="flex items-start gap-3">
@@ -257,7 +257,7 @@ const AccountPage = () => {
           {/* Wishlist Tab */}
           <TabsContent value="wishlist" className="mt-6">
             {wishlist.length === 0 ? (
-              <div className="text-center py-16 bg-card rounded-2xl border border-border">
+              <div className="text-center py-16 bg-card rounded-lg border border-border">
                 <Heart className="h-16 w-16 mx-auto mb-4 text-muted-foreground/50" />
                 <p className="text-lg font-medium text-muted-foreground mb-2">Your wishlist is empty</p>
                 <p className="text-sm text-muted-foreground mb-6">Save items you love to purchase later</p>
@@ -266,14 +266,14 @@ const AccountPage = () => {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="wishlist-grid">
                 {wishlist.map(item => (
-                  <div key={item.productId} data-testid={`wishlist-item-${item.productId}`} className="bg-card border border-border rounded-xl overflow-hidden group">
+                  <div key={item.productId} data-testid={`wishlist-item-${item.productId}`} className="bg-card border border-border rounded-lg overflow-hidden group">
                     <Link to={`/products/${item.productId}`}>
                       <div className="aspect-[3/4] overflow-hidden">
                         <img src={item.thumbnail} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       </div>
                     </Link>
                     <div className="p-4">
-                      <h3 className="text-sm font-medium line-clamp-1">{item.name}</h3>
+                      <h3 className="font-body text-sm font-medium line-clamp-1">{item.name}</h3>
                       <div className="flex items-center gap-2 mt-1">
                         <span className="font-semibold">Rs.{(item.salePrice || item.price).toLocaleString()}</span>
                         {item.price > item.salePrice && <span className="text-xs text-muted-foreground line-through">Rs.{item.price.toLocaleString()}</span>}
@@ -294,7 +294,7 @@ const AccountPage = () => {
           {/* Profile Tab */}
           <TabsContent value="profile" className="mt-6">
             <div className="max-w-2xl space-y-6">
-              <div className="bg-card border border-border rounded-xl p-6">
+              <div className="bg-card border border-border rounded-lg p-6">
                 <div className="flex items-center justify-between mb-5">
                   <h2 className="text-lg font-heading font-semibold">Personal Information</h2>
                   {!editing ? (
@@ -343,7 +343,7 @@ const AccountPage = () => {
               </div>
 
               {/* Address Section */}
-              <div className="bg-card border border-border rounded-xl p-6">
+              <div className="bg-card border border-border rounded-lg p-6">
                 <h2 className="text-lg font-heading font-semibold mb-5 flex items-center gap-2"><MapPin className="w-5 h-5" /> Shipping Address</h2>
                 {!editing ? (
                   <div>

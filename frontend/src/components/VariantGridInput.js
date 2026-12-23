@@ -351,7 +351,7 @@ const VariantGridInput = ({
               onClick={() => toggleColor(color)}
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 colors.includes(color)
-                  ? 'bg-indigo-600 text-white shadow-md'
+                  ? 'bg-indigo-600 text-white'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
@@ -375,7 +375,7 @@ const VariantGridInput = ({
               className="h-9 bg-white"
             />
             {customColor.trim() && (
-              <div className="mt-2 flex flex-wrap items-center gap-3 bg-white p-2 rounded-lg border border-gray-100 shadow-sm transition-all duration-300">
+              <div className="mt-2 flex flex-wrap items-center gap-3 bg-white p-2 rounded-lg border border-gray-100 transition-all duration-300">
                 {isResolving ? (
                   <div className="flex items-center gap-2 text-xs text-gray-500 py-1">
                     <div className="animate-spin rounded-full h-3 w-3 border border-indigo-600 border-t-transparent" />
@@ -385,7 +385,7 @@ const VariantGridInput = ({
                   <>
                     <div className="flex items-center gap-1.5">
                       <div 
-                        className="w-5.5 h-5.5 rounded border border-gray-200 shadow-inner transition-colors duration-300"
+                        className="w-5.5 h-5.5 rounded border border-gray-200 transition-colors duration-300"
                         style={{ width: '22px', height: '22px', backgroundColor: manualHexEnabled && isValidHex(manualHex) ? manualHex : resolvedHex }}
                       />
                       <span className="text-xs font-mono font-semibold text-gray-700">
@@ -465,7 +465,7 @@ const VariantGridInput = ({
                 key={color}
                 onClick={() => toggleColor(color)}
                 aria-label={`Remove ${color} color`}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-sm transition-all hover:bg-gray-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition-all hover:bg-gray-50"
               >
                 <span 
                   className="w-3 h-3 rounded-full border border-gray-200" 
@@ -493,7 +493,7 @@ const VariantGridInput = ({
               onClick={() => toggleSize(size)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 sizes.includes(size)
-                  ? 'bg-indigo-600 text-white shadow-md'
+                  ? 'bg-indigo-600 text-white'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
@@ -587,7 +587,7 @@ const VariantGridInput = ({
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
                         <span 
-                          className="w-4 h-4 rounded-full border border-gray-200 shadow-inner flex-shrink-0" 
+                          className="w-4 h-4 rounded-full border border-gray-200 flex-shrink-0" 
                           style={{ backgroundColor: variant.hexCode || colorMap[variant.color] || standardColorHexes[variant.color] || '#CCCCCC' }} 
                         />
                         <span>{variant.color || '-'}</span>

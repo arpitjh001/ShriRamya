@@ -436,7 +436,8 @@ const AdminCouponsPage = () => {
     });
     setShowPromoEditDialog(true);
   };
-  const getTypeBadge = (type, value) => {
+
+  const getTypeBadge = (type, value) => {
     const badges = {
       percentage: `${value}% OFF`,
       flat: `₹${value} OFF`,
@@ -508,17 +509,17 @@ const AdminCouponsPage = () => {
       </div>
 
       <Tabs value={activeSection} onValueChange={setActiveSection} className="space-y-6">
-        <TabsList className="h-auto rounded-2xl border border-border bg-white p-1 shadow-luxury-sm">
+        <TabsList className="h-auto rounded-lg border border-border bg-white p-1">
           <TabsTrigger
             value="coupons"
-            className="gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-700 data-[state=active]:!bg-blue-950 data-[state=active]:!text-white data-[state=active]:shadow-md data-[state=active]:shadow-blue-950/20"
+            className="gap-2 rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-700 data-[state=active]:!bg-blue-950 data-[state=active]:!text-white"
           >
             <Tag className="h-4 w-4" />
             Coupons
           </TabsTrigger>
           <TabsTrigger
             value="promo-bars"
-            className="gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-700 data-[state=active]:!bg-blue-950 data-[state=active]:!text-white data-[state=active]:shadow-md data-[state=active]:shadow-blue-950/20"
+            className="gap-2 rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-700 data-[state=active]:!bg-blue-950 data-[state=active]:!text-white"
           >
             <Megaphone className="h-4 w-4" />
             Promo Bar
@@ -527,7 +528,7 @@ const AdminCouponsPage = () => {
 
         <TabsContent value="coupons" className="mt-0">
       {/* Header & Controls Card */}
-      <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-luxury-sm border-border space-y-8">
+      <div className="overflow-hidden rounded-lg border border-border bg-white border-border space-y-8">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-heading font-bold text-foreground">Coupon Management</h1>
@@ -535,12 +536,12 @@ const AdminCouponsPage = () => {
           </div>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
             <DialogTrigger asChild>
-              <Button className="bg-royal-maroon text-white hover:bg-royal-maroon/90 shadow-lg px-6">
+              <Button className="bg-royal-maroon text-white hover:bg-royal-maroon/90 px-6">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Coupon
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-xl bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury scrollbar-hide">
+            <DialogContent className="max-w-xl bg-white border-border text-foreground rounded-lg overflow-hidden scrollbar-hide">
               <DialogHeader className="border-b border-border pb-6">
                 <DialogTitle className="text-2xl font-heading font-bold text-foreground tracking-tight">
                   Establish <span className="text-royal-maroon">Vault</span> Token
@@ -608,7 +609,7 @@ const AdminCouponsPage = () => {
                   )}
                 </div>
 
-                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-6">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-100 space-y-6">
                   <div className="flex items-center gap-2">
                     <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-100">
                       <Clock className="w-3.5 h-3.5 text-amber-600" />
@@ -686,7 +687,7 @@ const AdminCouponsPage = () => {
                     </Select>
                   </div>
                   {formData.type === 'buy_x_get_y' && (
-                    <div className="col-span-2 grid grid-cols-2 gap-6 p-4 rounded-xl bg-amber-50 border border-amber-100">
+                    <div className="col-span-2 grid grid-cols-2 gap-6 p-4 rounded-lg bg-amber-50 border border-amber-100">
                       <div className="space-y-2">
                         <Label htmlFor="buy_x_qty" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Buy Quantity</Label>
                         <Input
@@ -723,7 +724,7 @@ const AdminCouponsPage = () => {
                   <Button 
                     type="submit" 
                     disabled={saving} 
-                    className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 shadow-luxury font-bold uppercase tracking-widest text-[10px] rounded-xl border-none h-11"
+                    className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 font-bold uppercase tracking-widest text-[10px] rounded-lg border-none h-11"
                   >
                     {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Seal privilege'}
                   </Button>
@@ -770,7 +771,7 @@ const AdminCouponsPage = () => {
         </div>
 
         {/* Table */}
-        <div className="rounded-xl border border-border bg-white overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+        <div className="rounded-lg border border-border bg-white overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
           <Table className="min-w-[900px] lg:min-w-full">
             <TableHeader className="bg-slate-50">
               <TableRow className="border-border hover:bg-transparent">
@@ -891,7 +892,7 @@ const AdminCouponsPage = () => {
                     onClick={() => handlePageChange(pageNum)}
                     className={`min-w-[32px] h-8 text-[11px] font-bold transition-all ${
                       pagination.page === pageNum 
-                        ? 'bg-foreground text-white shadow-md scale-110' 
+                        ? 'bg-foreground text-white scale-110' 
                         : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
                     }`}
                   >
@@ -942,7 +943,7 @@ const AdminCouponsPage = () => {
 
       {/* Edit Dialog */}
       <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
-        <DialogContent className="max-w-xl bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury scrollbar-hide">
+        <DialogContent className="max-w-xl bg-white border-border text-foreground rounded-lg overflow-hidden scrollbar-hide">
           <DialogHeader className="border-b border-border pb-6">
             <DialogTitle className="text-2xl font-heading font-bold text-foreground tracking-tight">
               Amend <span className="text-royal-maroon">Vault</span> Token
@@ -1007,7 +1008,7 @@ const AdminCouponsPage = () => {
               )}
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-6">
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-100 space-y-6">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-100">
                   <Clock className="w-3.5 h-3.5 text-amber-600" />
@@ -1094,7 +1095,7 @@ const AdminCouponsPage = () => {
               <Button 
                 type="submit" 
                 disabled={saving} 
-                className="bg-royal-gold hover:bg-royal-gold/90 text-slate-900 px-8 shadow-luxury font-bold uppercase tracking-widest text-[10px] rounded-xl border-none h-11"
+                className="bg-royal-gold hover:bg-royal-gold/90 text-slate-900 px-8 font-bold uppercase tracking-widest text-[10px] rounded-lg border-none h-11"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply Amendments'}
               </Button>
@@ -1105,7 +1106,7 @@ const AdminCouponsPage = () => {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-        <DialogContent className="max-w-md bg-white border border-rose-100 text-foreground rounded-3xl overflow-hidden shadow-2xl">
+        <DialogContent className="max-w-md bg-white border border-rose-100 text-foreground rounded-lg overflow-hidden">
           <DialogHeader className="pt-4 flex flex-col items-center text-center">
             <div className="h-16 w-16 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center mb-6">
                 <Trash2 className="w-8 h-8 text-rose-500" />
@@ -1129,7 +1130,7 @@ const AdminCouponsPage = () => {
                 variant="destructive" 
                 onClick={handleDelete} 
                 disabled={saving}
-                className="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold uppercase tracking-widest text-[10px] h-11 rounded-xl shadow-lg border-none"
+                className="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold uppercase tracking-widest text-[10px] h-11 rounded-lg border-none"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Dissolve Record'}
             </Button>
@@ -1154,7 +1155,7 @@ const CategoryTargetField = ({ categories = [], selectedCategoryIds = [], onChan
   };
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 space-y-4">
+    <div className="rounded-lg border border-slate-100 bg-slate-50 p-5 space-y-4">
       <div className="flex items-center justify-between gap-3">
         <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
           Category Scope
@@ -1165,11 +1166,11 @@ const CategoryTargetField = ({ categories = [], selectedCategoryIds = [], onChan
       </div>
 
       {categories.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-white px-3 py-4 text-xs font-medium text-slate-500">
+        <div className="rounded-lg border border-dashed border-slate-200 bg-white px-3 py-4 text-xs font-medium text-slate-500">
           No categories available
         </div>
       ) : (
-        <div className="max-h-44 overflow-y-auto rounded-xl border border-border bg-white p-2">
+        <div className="max-h-44 overflow-y-auto rounded-lg border border-border bg-white p-2">
           {categories.map((category) => {
             const categoryId = String(category.id || category._id);
             const checked = selectedIds.includes(categoryId);
@@ -1222,7 +1223,7 @@ const PromoBarAdminSection = ({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-luxury-sm space-y-8">
+    <div className="overflow-hidden rounded-lg border border-border bg-white space-y-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="text-3xl font-heading font-bold text-foreground">Promo Bar</h2>
@@ -1236,12 +1237,12 @@ const PromoBarAdminSection = ({
           }}
         >
           <DialogTrigger asChild>
-            <Button className="bg-royal-maroon text-white hover:bg-royal-maroon/90 shadow-lg px-6">
+            <Button className="bg-royal-maroon text-white hover:bg-royal-maroon/90 px-6">
               <Plus className="w-4 h-4 mr-2" />
               Add Promo Bar
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury scrollbar-hide">
+          <DialogContent className="max-w-2xl bg-white border-border text-foreground rounded-lg overflow-hidden scrollbar-hide">
             <DialogHeader className="border-b border-border pb-6">
               <DialogTitle className="text-2xl font-heading font-bold text-foreground tracking-tight">
                 New <span className="text-royal-maroon">Promo</span> Bar
@@ -1268,7 +1269,7 @@ const PromoBarAdminSection = ({
                 <Button
                   type="submit"
                   disabled={saving}
-                  className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 shadow-luxury font-bold uppercase tracking-widest text-[10px] rounded-xl border-none h-11"
+                  className="bg-royal-maroon hover:bg-royal-maroon/90 text-white px-8 font-bold uppercase tracking-widest text-[10px] rounded-lg border-none h-11"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Publish Promo'}
                 </Button>
@@ -1279,15 +1280,15 @@ const PromoBarAdminSection = ({
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5">
+        <div className="rounded-lg border border-slate-100 bg-slate-50 p-5">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Total messages</p>
           <p className="mt-2 text-3xl font-bold text-foreground">{promoBars.length}</p>
         </div>
-        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-5">
+        <div className="rounded-lg border border-emerald-100 bg-emerald-50/60 p-5">
           <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">Enabled</p>
           <p className="mt-2 text-3xl font-bold text-emerald-700">{activeCount}</p>
         </div>
-        <div className="rounded-2xl border border-amber-100 bg-amber-50/70 p-5">
+        <div className="rounded-lg border border-amber-100 bg-amber-50/70 p-5">
           <p className="text-[10px] font-bold uppercase tracking-widest text-amber-700">Priority rule</p>
           <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">
             Highest priority wins for each location.
@@ -1295,7 +1296,7 @@ const PromoBarAdminSection = ({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-border bg-white overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+      <div className="rounded-lg border border-border bg-white overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
         <Table className="min-w-[980px] lg:min-w-full">
           <TableHeader className="bg-slate-50">
             <TableRow className="border-border hover:bg-transparent">
@@ -1392,7 +1393,7 @@ const PromoBarAdminSection = ({
       </div>
 
       <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
-        <DialogContent className="max-w-2xl bg-white border-border text-foreground rounded-3xl overflow-hidden shadow-luxury scrollbar-hide">
+        <DialogContent className="max-w-2xl bg-white border-border text-foreground rounded-lg overflow-hidden scrollbar-hide">
           <DialogHeader className="border-b border-border pb-6">
             <DialogTitle className="text-2xl font-heading font-bold text-foreground tracking-tight">
               Edit <span className="text-royal-maroon">Promo</span> Bar
@@ -1419,7 +1420,7 @@ const PromoBarAdminSection = ({
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-royal-gold hover:bg-royal-gold/90 text-slate-900 px-8 shadow-luxury font-bold uppercase tracking-widest text-[10px] rounded-xl border-none h-11"
+                className="bg-royal-gold hover:bg-royal-gold/90 text-slate-900 px-8 font-bold uppercase tracking-widest text-[10px] rounded-lg border-none h-11"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save Promo'}
               </Button>
@@ -1429,7 +1430,7 @@ const PromoBarAdminSection = ({
       </Dialog>
 
       <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-        <DialogContent className="max-w-md bg-white border border-rose-100 text-foreground rounded-3xl overflow-hidden shadow-2xl">
+        <DialogContent className="max-w-md bg-white border border-rose-100 text-foreground rounded-lg overflow-hidden">
           <DialogHeader className="pt-4 flex flex-col items-center text-center">
             <div className="h-16 w-16 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center mb-6">
               <Trash2 className="w-8 h-8 text-rose-500" />
@@ -1453,7 +1454,7 @@ const PromoBarAdminSection = ({
               variant="destructive"
               onClick={onDelete}
               disabled={saving}
-              className="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold uppercase tracking-widest text-[10px] h-11 rounded-xl shadow-lg border-none"
+              className="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold uppercase tracking-widest text-[10px] h-11 rounded-lg border-none"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Delete'}
             </Button>
@@ -1570,7 +1571,7 @@ const PromoBarFormFields = ({ formData, setFormData, coupons = [] }) => {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 space-y-6">
+      <div className="rounded-lg border border-slate-100 bg-slate-50 p-5 space-y-6">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-100">
             <Clock className="w-3.5 h-3.5 text-amber-600" />
@@ -1653,17 +1654,16 @@ const PromoBarPreview = ({ promoBar, compact = false }) => {
   return (
     <div
       style={style}
-      className={`relative overflow-hidden border border-white/15 bg-royal-maroon text-ivory shadow-[0_10px_28px_rgba(64,13,23,0.18)] ${
+      className={`relative overflow-hidden border border-white/15 bg-royal-maroon text-ivory ${
         compact
-          ? 'max-w-[260px] rounded-xl px-3 py-2 text-[9px]'
-          : 'rounded-2xl px-4 py-3 text-[10px] md:text-xs'
+          ? 'max-w-[260px] rounded-lg px-3 py-2 text-[9px]'
+          : 'rounded-lg px-4 py-3 text-[10px] md:text-xs'
       }`}
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="relative z-10 flex min-w-0 items-center justify-center gap-2 text-center font-bold uppercase tracking-[0.24em]">
         <span className="min-w-0 truncate">{text}</span>
         {promoBar.couponCode && (
-          <span className="shrink-0 rounded-full border border-current/25 px-2 py-0.5 font-mono tracking-widest">
+          <span className="shrink-0 rounded-md border border-current/25 px-2 py-0.5 font-mono tracking-widest">
             {promoBar.couponCode}
           </span>
         )}
@@ -1686,25 +1686,25 @@ const StatCard = ({ title, value, format, icon: Icon, color, trend, delay, loadi
   };
 
   const schemeOptions = {
-    maroon: { bg: 'bg-royal-maroon/5', text: 'text-royal-maroon', iconColor: 'text-royal-maroon', glow: 'shadow-luxury' },
-    emerald: { bg: 'bg-emerald-500/5', text: 'text-emerald-600', iconColor: 'text-emerald-500', glow: 'shadow-emerald-500/10' },
-    gold: { bg: 'bg-amber-500/5', text: 'text-amber-600', iconColor: 'text-amber-500', glow: 'shadow-gold-glow' },
-    charcoal: { bg: 'bg-slate-50', text: 'text-foreground', iconColor: 'text-slate-400', glow: 'shadow-glass' }
+    maroon: { bg: 'bg-royal-maroon/5', text: 'text-royal-maroon', iconColor: 'text-royal-maroon', glow: '' },
+    emerald: { bg: 'bg-emerald-500/5', text: 'text-emerald-600', iconColor: 'text-emerald-500', glow: '' },
+    gold: { bg: 'bg-amber-500/5', text: 'text-amber-600', iconColor: 'text-amber-500', glow: '' },
+    charcoal: { bg: 'bg-slate-50', text: 'text-foreground', iconColor: 'text-slate-400', glow: '' }
   };
 
   const scheme = schemeOptions[color] || schemeOptions.charcoal;
 
   return (
-    <div className={`animate-scale-in ${delay} group relative overflow-hidden rounded-2xl border border-border bg-white shadow-luxury-sm hover:scale-[1.02] transition-all`}>
+    <div className={`animate-scale-in ${delay} group relative overflow-hidden rounded-lg border border-border bg-white hover:scale-[1.02] transition-all`}>
       <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-slate-50 transition-transform group-hover:scale-150" />
       
       <div className="relative z-10 space-y-4 p-6">
         <div className="flex items-center justify-between">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50`}>
             <Icon className={`h-6 w-6 ${scheme.iconColor}`} />
           </div>
           {trend && (
-            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-400">
+            <span className="rounded-sm bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-400">
               {trend}
             </span>
           )}

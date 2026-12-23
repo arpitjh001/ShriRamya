@@ -145,7 +145,7 @@ const RegionalCollectionsPage = () => {
           <p className="text-lg leading-relaxed text-muted-foreground mb-4">
             Each region of India has developed its own unique textile traditions over centuries. From the vibrant tie-dye techniques of Rajasthan to the intricate silk weaving of Varanasi, these crafts represent the cultural identity and artistic excellence of their communities.
           </p>
-          <p className="text-muted-foreground font-accent italic">
+          <p className="text-muted-foreground font-heading italic">
             "By choosing these handcrafted pieces, you're not just buying beautiful clothing – you're supporting traditional artisans and helping preserve centuries-old techniques for future generations."
           </p>
         </div>

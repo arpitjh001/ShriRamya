@@ -65,7 +65,7 @@ const AboutPage = () => {
             transition={{ duration: 0.6 }}
             className="space-y-6 text-lg leading-relaxed"
           >
-            <p className="font-accent italic text-2xl text-primary">
+            <p className="font-heading italic text-2xl text-primary">
               "Our journey began with a simple vision: to bring the timeless beauty of Rajasthani craftsmanship to modern wardrobes while supporting the artisan communities that keep these traditions alive."
             </p>
             <p className="text-muted-foreground">

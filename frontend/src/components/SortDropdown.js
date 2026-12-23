@@ -36,7 +36,7 @@ const SortDropdown = ({ value = 'popularity', onChange }) => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2 bg-background border border-accent/20 rounded-lg text-sm hover:border-accent/40 transition-colors"
+        className="flex items-center gap-2 px-4 py-2 bg-popover border border-accent/20 rounded-lg text-sm hover:border-accent/40 transition-colors"
         data-testid="sort-dropdown-trigger"
       >
         <span className="text-muted-foreground">Sort by:</span>
@@ -45,7 +45,7 @@ const SortDropdown = ({ value = 'popularity', onChange }) => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-56 bg-background border border-accent/20 rounded-lg shadow-lg z-50 py-1">
+        <div className="absolute right-0 top-full mt-2 w-56 bg-popover border border-accent/20 rounded-md shadow-overlay z-50 py-1">
           {sortOptions.map(option => (
             <button
               key={option.value}

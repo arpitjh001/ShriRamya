@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BRAND_MAROON_HEX } from '../constants/brand';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -320,7 +321,7 @@ const CheckoutPage = () => {
           email: finalData.email,
           contact: finalData.phone,
         },
-        theme: { color: '#800020' },
+        theme: { color: BRAND_MAROON_HEX },
       };
 
       const paymentObject = new window.Razorpay(options);

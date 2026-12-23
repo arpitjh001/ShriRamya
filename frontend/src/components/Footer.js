@@ -4,12 +4,9 @@ import { Facebook, Instagram, Twitter, Mail } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="relative mt-28 overflow-hidden border-t border-accent/20 bg-charcoal text-primary-foreground">
-      <div className="absolute inset-0 bg-mandala opacity-10" />
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/60 via-charcoal to-secondary/60" />
-
-      <div className="relative z-10 px-6 py-20 md:px-12 lg:px-20">
-        <div className="grid gap-8 rounded-[2rem] border border-accent/20 bg-primary-foreground/5 p-8 backdrop-blur-[14px] lg:grid-cols-4 lg:p-10">
+    <footer className="mt-24 border-t border-accent/40 bg-charcoal text-primary-foreground">
+      <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 md:py-20 lg:px-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-6 lg:col-span-1">
             <Link to="/" className="inline-block">
               <img
@@ -18,7 +15,7 @@ const Footer = () => {
                 className="footer-logo"
               />
             </Link>
-            <p className="text-sm leading-relaxed text-primary-foreground/78">
+            <p className="text-sm leading-relaxed text-primary-foreground/80">
               House of handcrafted Indian attire curated for weddings, festivities, and timeless celebrations.
             </p>
             <div className="flex gap-3">
@@ -27,7 +24,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="glass-dark inline-flex h-10 w-10 items-center justify-center rounded-full text-accent transition-all hover:-translate-y-0.5 hover:bg-accent/20 hover:text-primary-foreground"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 text-accent hover:border-accent hover:bg-accent hover:text-charcoal"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -36,13 +33,13 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="glass-dark inline-flex h-10 w-10 items-center justify-center rounded-full text-accent transition-all hover:-translate-y-0.5 hover:bg-accent/20 hover:text-primary-foreground"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 text-accent hover:border-accent hover:bg-accent hover:text-charcoal"
               >
                 <Instagram className="h-4 w-4" />
               </a>
               <a
                 href="#"
-                className="glass-dark inline-flex h-10 w-10 items-center justify-center rounded-full text-accent transition-all hover:-translate-y-0.5 hover:bg-accent/20 hover:text-primary-foreground"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 text-accent hover:border-accent hover:bg-accent hover:text-charcoal"
               >
                 <Twitter className="h-4 w-4" />
               </a>
@@ -50,8 +47,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="mb-6 text-2xl font-medium text-accent">Shop Collections</h4>
-            <ul className="space-y-3 text-sm text-primary-foreground/78">
+            <h4 className="mb-6 text-2xl font-medium text-primary-foreground">Shop Collections</h4>
+            <ul className="space-y-3 text-sm text-primary-foreground/80">
               <li><Link to="/products?category=Sarees" className="hover:text-accent">Sarees</Link></li>
               <li><Link to="/products?category=Suits" className="hover:text-accent">Suits</Link></li>
               <li><Link to="/products?category=Dupattas" className="hover:text-accent">Dupattas</Link></li>
@@ -60,8 +57,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="mb-6 text-2xl font-medium text-accent">Guest Relations</h4>
-            <ul className="space-y-3 text-sm text-primary-foreground/78">
+            <h4 className="mb-6 text-2xl font-medium text-primary-foreground">Guest Relations</h4>
+            <ul className="space-y-3 text-sm text-primary-foreground/80">
               <li><Link to="/about" className="hover:text-accent">Our Heritage</Link></li>
               <li><Link to="/track-order" className="hover:text-accent">Track Your Order</Link></li>
               <li><Link to="/fabric-care" className="hover:text-accent">Artisanal Care Guide</Link></li>
@@ -71,8 +68,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="mb-6 text-2xl font-medium text-accent">Stay Connected</h4>
-            <ul className="space-y-5 text-sm text-primary-foreground/78">
+            <h4 className="mb-6 text-2xl font-medium text-primary-foreground">Stay Connected</h4>
+            <ul className="space-y-5 text-sm text-primary-foreground/80">
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-accent" />
                 <span>admin@shriramya.com</span>
@@ -81,7 +78,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-9 border-t border-accent/15 pt-6 text-center text-[11px] uppercase tracking-[0.24em] text-primary-foreground/45">
+        <div className="mt-16 border-t border-accent/20 pt-6 text-center text-[11px] uppercase tracking-[0.24em] text-primary-foreground/60">
           <p>&copy; {new Date().getFullYear()} Shri Ramya. Handcrafted in India.</p>
         </div>
       </div>

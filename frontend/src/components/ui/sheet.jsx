@@ -32,7 +32,7 @@ const SheetOverlay = React.forwardRef(({ className, ...props }, ref) => (
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
-  "fixed gap-4 p-6 shadow-2xl text-foreground",
+  "fixed gap-4 p-6 shadow-overlay text-foreground",
   "transition-transform duration-500 ease-in-out",
   "data-[state=closed]:duration-400 data-[state=open]:duration-500",
   {

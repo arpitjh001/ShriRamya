@@ -25,7 +25,7 @@ const RegionalCollectionCard = ({ region, image, description, productCount }) =>
         
         <div className="absolute bottom-0 left-0 right-0 p-6">
           <h3 className="text-2xl font-heading font-medium text-white mb-2">{region}</h3>
-          <p className="text-white/80 text-sm font-accent italic mb-3">{description}</p>
+          <p className="text-white/80 text-sm font-heading italic mb-3">{description}</p>
           <div className="flex items-center justify-between">
             <span className="text-white/70 text-sm">{productCount} Products</span>
             <span className="text-white flex items-center gap-2 text-sm">

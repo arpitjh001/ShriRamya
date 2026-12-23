@@ -35,7 +35,7 @@ const MobileFilterDrawer = ({
       />
 
       {/* Drawer */}
-      <div className="fixed inset-y-0 left-0 w-full max-w-sm bg-background z-50 lg:hidden flex flex-col shadow-2xl">
+      <div className="fixed inset-y-0 left-0 w-full max-w-sm bg-background z-50 lg:hidden flex flex-col border-r border-accent/30">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-accent/10">
           <div className="flex items-center gap-2">

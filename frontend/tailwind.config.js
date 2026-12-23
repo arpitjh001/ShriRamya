@@ -1,78 +1,82 @@
 /** @type {import('tailwindcss').Config} */
+
+// Every colour is an HSL triplet declared once in src/index.css.
+const token = (name) => `hsl(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   darkMode: ["class"],
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
+    // Replaces Tailwind's defaults on purpose: these are the only radii and
+    // shadows in the design system.
+    borderRadius: {
+      none: "0",
+      sm: "calc(var(--radius) / 2)", // 2px: tags, badges, photography
+      DEFAULT: "var(--radius)",
+      md: "var(--radius)", // 4px: buttons, inputs, menus
+      lg: "calc(var(--radius) * 2)", // 8px: cards, panels, dialogs
+      full: "9999px", // circles only: avatars, swatches, icon buttons
+    },
+    boxShadow: {
+      none: "none",
+      overlay: "0 8px 24px hsl(var(--brand-charcoal) / 0.08)", // floating layers only
+    },
     extend: {
       colors: {
-        "royal-maroon": "#6A1E2D",
-        "deep-emerald": "#0F3D3E",
-        "royal-gold": "#C8A96A",
-        "ivory": "#F7F3EC",
-        "charcoal": "#1F1F1F",
-        "gold-mist": "#E3D1AB",
+        "royal-maroon": token("brand-maroon"),
+        "deep-emerald": token("brand-emerald"),
+        "royal-gold": token("brand-gold"),
+        "gold-deep": token("brand-gold-deep"),
+        "ivory": token("brand-ivory"),
+        "charcoal": token("brand-charcoal"),
+        whatsapp: {
+          DEFAULT: token("whatsapp"),
+          foreground: token("whatsapp-foreground"),
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        ring: token("ring"),
+        background: token("background"),
+        foreground: token("foreground"),
+        card: {
+          DEFAULT: token("card"),
+          foreground: token("card-foreground"),
+        },
+        popover: {
+          DEFAULT: token("popover"),
+          foreground: token("popover-foreground"),
+        },
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: token("primary"),
+          foreground: token("primary-foreground"),
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: token("secondary"),
+          foreground: token("secondary-foreground"),
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: token("destructive"),
+          foreground: token("destructive-foreground"),
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: token("muted"),
+          foreground: token("muted-foreground"),
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: token("accent"),
+          foreground: token("accent-foreground"),
         },
       },
       fontFamily: {
-        heading: ['"Playfair Display"', '"Cormorant Garamond"', "serif"],
-        body: ["Inter", "Poppins", "system-ui", "sans-serif"],
-        accent: ['"Cormorant Garamond"', "serif"],
-        editorial: ['"Cormorant Garamond"', "serif"],
-      },
-      fontSize: {
-        "display-1": ["4.5rem", { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "600" }],
-        "display-2": ["3.75rem", { lineHeight: "1.1", letterSpacing: "-0.025em", fontWeight: "600" }],
-        "display-3": ["3rem", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "500" }],
-      },
-      spacing: {
-        "18": "4.5rem",
-        "22": "5.5rem",
-        "88": "22rem",
-        "128": "32rem",
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      boxShadow: {
-        luxury: "0 12px 36px rgba(31, 31, 31, 0.12), 0 2px 10px rgba(106, 30, 45, 0.08)",
-        "luxury-lg": "0 22px 54px rgba(31, 31, 31, 0.18), 0 10px 24px rgba(15, 61, 62, 0.12)",
-        "gold-glow": "0 0 0 1px rgba(200, 169, 106, 0.26), 0 12px 30px rgba(200, 169, 106, 0.24)",
-        glass: "inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 18px 40px rgba(31, 31, 31, 0.12)",
+        heading: ['"Cormorant Garamond"', "Georgia", "serif"],
+        body: ["Inter", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-in": "fadeIn 0.8s ease-out forwards",
-        "fade-up-slow": "fadeUpSlow 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards",
         "slide-up": "slideUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards",
         "scale-in": "scaleIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards",
-        "gold-shimmer": "goldShimmer 3.4s ease-in-out infinite",
       },
       keyframes: {
         fadeIn: {
@@ -87,27 +91,9 @@ module.exports = {
           "0%": { transform: "scale(0.96)", opacity: "0" },
           "100%": { transform: "scale(1)", opacity: "1" },
         },
-        fadeUpSlow: {
-          "0%": { opacity: "0", transform: "translateY(32px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        goldShimmer: {
-          "0%, 100%": { boxShadow: "0 0 0 1px rgba(200, 169, 106, 0.22), 0 8px 20px rgba(200, 169, 106, 0.16)" },
-          "50%": { boxShadow: "0 0 0 1px rgba(200, 169, 106, 0.45), 0 14px 28px rgba(200, 169, 106, 0.28)" },
-        },
-      },
-      backdropBlur: {
-        xs: "2px",
-        luxury: "14px",
       },
       transitionTimingFunction: {
         luxury: "cubic-bezier(0.2, 0.7, 0.2, 1)",
-      },
-      backgroundImage: {
-        "royal-veil":
-          "linear-gradient(140deg, rgba(106,30,45,0.92) 0%, rgba(31,31,31,0.82) 48%, rgba(15,61,62,0.88) 100%)",
-        "ivory-glow":
-          "radial-gradient(circle at 20% 15%, rgba(227,209,171,0.5) 0%, rgba(247,243,236,0.95) 42%, rgba(247,243,236,1) 100%)",
       },
     },
   },
