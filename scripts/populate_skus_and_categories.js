@@ -1,11 +1,8 @@
 const mongoose = require('mongoose');
 
 // Read the connection string from the environment; never commit it.
-const nonSrvUrl = process.env.MONGO_URL || process.env.MONGODB_URI;
-if (!nonSrvUrl) {
-  console.error('Set MONGO_URL (or MONGODB_URI) to the database connection string before running this script.');
-  process.exit(1);
-}
+const { requireMongoUrl } = require('./lib/mongoUrl');
+const nonSrvUrl = requireMongoUrl();
 
 async function migrate() {
   try {
